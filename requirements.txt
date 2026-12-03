@@ -1,0 +1,9 @@
+sentencepiece
+morfessor
+pyarrow
+pandas
+matplotlib
+transformers
+tokenizers
+tiktoken
+kin-tokenizer

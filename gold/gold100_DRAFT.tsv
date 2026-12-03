@@ -1,0 +1,101 @@
+id	word	type	group	sound_change	surface	canonical	note	corpus_freq	tweet_freq	OK_or_fix
+1	umuntu	N	noun	0	u|mu|ntu	u-mu-ntu	class 1	4098	159	
+2	abantu	N	noun	0	a|ba|ntu	a-ba-ntu	class 2	9446	139	
+3	umwana	N	noun	1	u|mw|ana	u-mu-ana	mu+a -> mwa	1340	120	
+4	abana	N	noun	1	a|b|ana	a-ba-ana	ba+a -> ba	2950	61	
+5	igihugu	N	noun	1	i|gi|hugu	i-ki-hugu	Dahl's law ki -> gi	7381	53	
+6	ibihugu	N	noun	0	i|bi|hugu	i-bi-hugu	class 8	3892	4	
+7	inka	N	noun	0	i|n|ka	i-n-ka	class 9	567	28	
+8	imbwa	N	noun	1	i|m|bwa	i-n-bwa	n+b -> mb	1402	7	
+9	amazi	N	noun	0	a|ma|zi	a-ma-zi	class 6	3588	58	
+10	ijambo	N	noun	1	i|jambo	i-ri-jambo	class 5, ri dropped	2047	26	
+11	amagambo	N	noun	0	a|ma|gambo	a-ma-gambo	class 6	1032	14	
+12	urugendo	N	noun	0	u|ru|gendo	u-ru-gendo	class 11	1031	8	
+13	akazi	N	noun	0	a|ka|zi	a-ka-zi	class 12	1653	73	
+14	ubuzima	N	noun	0	u|bu|zima	u-bu-zima	class 14	3806	79	
+15	ukuboko	N	noun	0	u|ku|boko	u-ku-boko	class 15	127	2	
+16	ahantu	N	noun	0	a|ha|ntu	a-ha-ntu	class 16	2730	30	
+17	imisozi	N	noun	0	i|mi|sozi	i-mi-sozi	class 4	844	2	
+18	icyumba	N	noun	1	i|cy|umba	i-ki-umba	ki+u -> cyu	229	3	
+19	ibyumba	N	noun	1	i|by|umba	i-bi-umba	bi+u -> byu	243	1	
+20	abanyeshuri	N	noun	0	a|ba|nyeshuri	a-ba-nyeshuri		1331	5	
+21	amafaranga	N	noun	0	a|ma|faranga	a-ma-faranga		3849	84	
+22	uburenganzira	N	noun	0	u|bu|renganzira	u-bu-renganzira		2698	7	
+23	urubyiruko	N	noun	0	u|ru|byiruko	u-ru-byiruko		915	36	
+24	impamyabumenyi	N	noun	1	i|m|pamyabumenyi	i-n-pamyabumenyi	n+p -> mp	1036	0	
+25	ubushakashatsi	N	noun	0	u|bu|shakashatsi	u-bu-shakashatsi		2977	1	
+26	ibitekerezo	N	noun	0	i|bi|tekerezo	i-bi-tekerezo		2309	23	
+27	abanyarwanda	N	noun	0	a|ba|nyarwanda	a-ba-nyarwanda		1052	37	
+28	utuntu	N	noun	0	u|tu|ntu	u-tu-ntu	class 13	56	0	
+29	abanyamakuru	N	noun	0	a|ba|nyamakuru	a-ba-nyamakuru		439	18	
+30	murakoze	V	verb	1	mu|ra|koz|e	mu-ra-kor-ye	kor+ye -> koze	90	73	
+31	mwaramutse	V	verb	1	mw|a|ramuts|e	mu-a-ramuk-ye	ramuk+ye -> ramutse	48	39	
+32	ndagukunda	V	verb	1	n|da|gu|kund|a	n-ra-ku-kund-a	n+r -> nd, Dahl ku -> gu	11	5	
+33	ndabakunda	V	verb	1	n|da|ba|kund|a	n-ra-ba-kund-a	n+r -> nd	14	12	
+34	kwiga	V	verb	1	kw|ig|a	ku-ig-a	slide example ku+iga -> kwiga	1116	21	
+35	gukora	V	verb	1	gu|kor|a	ku-kor-a	Dahl ku -> gu	5109	42	
+36	kuvuga	V	verb	0	ku|vug|a	ku-vug-a		1569	36	
+37	gutekereza	V	verb	1	gu|tekerez|a	ku-tekerez-a	Dahl ku -> gu	704	3	
+38	yagize	V	verb	1	y|a|giz|e	a-a-gir-ye	a+a -> ya, gir+ye -> gize	2383	4	
+39	twagiye	V	verb	1	tw|a|gi|ye	tu-a-gi-ye	tu+a -> twa	30	11	
+40	ntitwagiye	V	verb	1	nti|tw|a|gi|ye	nti-tu-a-gi-ye	negation	0	0	
+41	sinumva	V	verb	0	si|n|umv|a	si-n-umv-a	1sg negation	12	8	
+42	turakora	V	verb	0	tu|ra|kor|a	tu-ra-kor-a		0	0	
+43	barabikoze	V	verb	1	ba|ra|bi|koz|e	ba-ra-bi-kor-ye	object marker	5	0	
+44	twarahamubonye	V	verb	1	tw|ara|ha|mu|bon|ye	tu-ara-ha-mu-bon-ye	KinyaBERT paper example	0	0	
+45	biradutangaza	V	verb	1	bi|ra|du|tangaz|a	bi-ra-tu-tangar-y-a	KinyaBERT paper example	0	0	
+46	barakoresha	V	verb	0	ba|ra|kor|esh|a	ba-ra-kor-ish-a	causative ish -> esh	0	0	
+47	gukoreshwa	V	verb	1	gu|kor|esh|w|a	ku-kor-ish-w-a	causative + passive	1079	2	
+48	gukorera	V	verb	1	gu|kor|er|a	ku-kor-ir-a	applicative ir -> er	413	10	
+49	bakorana	V	verb	0	ba|kor|an|a	ba-kor-an-a	reciprocal	116	0	
+50	kubwira	V	verb	0	ku|bwir|a	ku-bwir-a		74	6	
+51	nkubwire	V	verb	0	n|ku|bwir|e	n-ku-bwir-e	subjunctive	11	2	
+52	ntimucikwe	V	verb	0	nti|mu|cik|w|e	nti-mu-cik-w-e	tweet: don't miss it	10	10	
+53	mudufashe	V	verb	1	mu|du|fash|e	mu-tu-fash-e	Dahl tu -> du	15	14	
+54	ndabona	V	verb	1	n|da|bon|a	n-ra-bon-a	n+r -> nd	38	26	
+55	wasanga	V	verb	1	w|a|sang|a	u-a-sang-a	u+a -> wa	44	27	
+56	umbwire	V	verb	1	u|m|bwir|e	u-n-bwir-e	n+b -> mb	11	11	
+57	uravuze	V	verb	1	u|ra|vuz|e	u-ra-vug-ye	vug+ye -> vuze	10	10	
+58	ndakurahiye	V	verb	1	n|da|ku|rahiy|e	n-ra-ku-rahir-ye	rahir+ye -> rahiye	8	6	
+59	dutegereze	V	verb	1	du|tegerez|e	tu-tegerez-e	Dahl tu -> du	9	7	
+60	tuzatsinda	V	verb	0	tu|za|tsind|a	tu-za-tsind-a	future za	7	6	
+61	ntucikwe	V	verb	1	nt|u|cik|w|e	nti-u-cik-w-e	nti+u -> ntu	9	8	
+62	kugaragara	V	verb	0	ku|garagar|a	ku-garagar-a		1263	1	
+63	byagaragaye	V	verb	1	by|a|garagay|e	bi-a-garagar-ye	bi+a -> bya	544	0	
+64	bitandukanye	V	verb	0	bi|tanduk|an|ye	bi-tanduk-an-ye	reciprocal + perfective	2605	7	
+65	yatsinze	V	verb	1	y|a|tsinz|e	a-a-tsind-ye	tsind+ye -> tsinze	1130	5	
+66	sindohoka	V	verb	0	si|n|dohok|a	si-n-dohok-a	tweet	11	11	
+67	mbifurije	V	verb	1	m|bi|furij|e	n-bi-fur-ir-ye	n+b -> mb	12	10	
+68	ndakwinginze	V	verb	1	n|da|kw|inginz|e	n-ra-ku-ingin-ye	ku+i -> kwi	10	3	
+69	yashinzwe	V	verb	1	y|a|shinz|w|e	a-a-shing-w-ye	shing+w+ye -> shinzwe	928	1	
+70	bazakomeza	V	verb	0	ba|za|komez|a	ba-za-komez-a	future za	54	2	
+71	wacu	POSS	other	1	w|acu	u-acu	possessive	171	23	
+72	byanjye	POSS	other	1	by|anjye	bi-anjye	possessive	48	3	
+73	zanyu	POSS	other	1	z|anyu	zi-anyu	possessive	10	7	
+74	byiza	ADJ	other	1	by|iza	bi-iza	qualitative	2531	33	
+75	mwiza	ADJ	other	1	mw|iza	mu-iza	qualitative	1437	98	
+76	kinini	ADJ	other	0	ki|nini	ki-nini	qualitative	2538	7	
+77	babiri	NUM	other	0	ba|biri	ba-biri	numeral	1359	6	
+78	bitatu	NUM	other	0	bi|tatu	bi-tatu	numeral	935	1	
+79	mwese	QUANT	other	1	mw|ese	mu-ese	quantifier	56	44	
+80	gupostinga	V	slang	1	gu|posting|a	ku-posting-a	English part kept whole	1	1	
+81	kubafollowinga	V	slang	0	ku|ba|following|a	ku-ba-following-a	English part kept whole	1	1	
+82	wagufollowinga	V	slang	1	w|a|gu|following|a	u-a-ku-following-a	English part kept whole	1	1	
+83	batamfollowinga	V	slang	1	ba|ta|m|following|a	ba-ta-n-following-a	English part kept whole	1	1	
+84	yaramubookinze	V	slang	1	y|ara|mu|bookinz|e	a-ara-mu-booking-ye	English part kept whole; ing+ye -> inze	1	1	
+85	baraziprintinga	V	slang	0	ba|ra|zi|printing|a	ba-ra-zi-printing-a	English part kept whole	1	1	
+86	barazidowniloadinga	V	slang	0	ba|ra|zi|downiloading|a	ba-ra-zi-downloading-a	English part kept whole	1	1	
+87	kumarkinga	V	slang	0	ku|marking|a	ku-marking-a	English part kept whole	1	1	
+88	gutappinga	V	slang	1	gu|tapping|a	ku-tapping-a	English part kept whole	1	1	
+89	bascamminga	V	slang	0	ba|scamming|a	ba-scamming-a	English part kept whole	1	1	
+90	urankotinze	V	slang	1	u|ra|n|kotinz|e	u-ra-n-quoting-ye	English part kept whole (quote -> kot)	1	1	
+91	wasafarinze	V	slang	1	w|a|safarinz|e	u-a-safari-ing-ye	Swahili loan part kept whole	1	1	
+92	turikumwe	JOIN	slang	0	tu|ri|kumwe	tu-ri-kumwe	tweet join of: turi kumwe	10	9	
+93	uziko	JOIN	slang	0	u|zi|ko	u-zi-ko	tweet join of: uzi ko	31	21	
+94	ntakuntu	JOIN	slang	0	nta|ku|ntu	nta-ku-ntu	tweet join of: nta kuntu	12	9	
+95	ubuse	JOIN	slang	0	ubu|se	ubu-se	tweet join of: ubu se	17	14	
+96	nange	SPELL	slang	0	na|nge	na-njye	tweet spelling of nanjye	14	11	
+97	ngewe	SPELL	slang	0	nge|we	njye-we	tweet spelling of njyewe	10	10	
+98	kdi	ABBR	slang	0	kdi	kandi	abbreviation, no split	68	54	
+99	kbs	ABBR	slang	0	kbs	kabisa	abbreviation, no split	26	24	
+100	bro	LOAN	slang	0	bro	bro	English loan, no split	47	45	

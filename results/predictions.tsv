@@ -1,0 +1,801 @@
+system	word	prediction	gold
+SentencePiece BPE 32k (our corpus)	umuntu	umuntu	u|mu|ntu
+SentencePiece BPE 32k (our corpus)	abantu	abantu	a|ba|ntu
+SentencePiece BPE 32k (our corpus)	umwana	umwana	u|mw|ana
+SentencePiece BPE 32k (our corpus)	abana	abana	a|b|ana
+SentencePiece BPE 32k (our corpus)	igihugu	igihugu	i|gi|hugu
+SentencePiece BPE 32k (our corpus)	ibihugu	ibihugu	i|bi|hugu
+SentencePiece BPE 32k (our corpus)	inka	inka	i|n|ka
+SentencePiece BPE 32k (our corpus)	imbwa	imbwa	i|m|bwa
+SentencePiece BPE 32k (our corpus)	amazi	amazi	a|ma|zi
+SentencePiece BPE 32k (our corpus)	ijambo	ijambo	i|jambo
+SentencePiece BPE 32k (our corpus)	amagambo	amagambo	a|ma|gambo
+SentencePiece BPE 32k (our corpus)	urugendo	urugendo	u|ru|gendo
+SentencePiece BPE 32k (our corpus)	akazi	akazi	a|ka|zi
+SentencePiece BPE 32k (our corpus)	ubuzima	ubuzima	u|bu|zima
+SentencePiece BPE 32k (our corpus)	ukuboko	ukuboko	u|ku|boko
+SentencePiece BPE 32k (our corpus)	ahantu	ahantu	a|ha|ntu
+SentencePiece BPE 32k (our corpus)	imisozi	imisozi	i|mi|sozi
+SentencePiece BPE 32k (our corpus)	icyumba	icyumba	i|cy|umba
+SentencePiece BPE 32k (our corpus)	ibyumba	ibyumba	i|by|umba
+SentencePiece BPE 32k (our corpus)	abanyeshuri	abanyeshuri	a|ba|nyeshuri
+SentencePiece BPE 32k (our corpus)	amafaranga	amafaranga	a|ma|faranga
+SentencePiece BPE 32k (our corpus)	uburenganzira	uburenganzira	u|bu|renganzira
+SentencePiece BPE 32k (our corpus)	urubyiruko	urubyiruko	u|ru|byiruko
+SentencePiece BPE 32k (our corpus)	impamyabumenyi	impamyabumenyi	i|m|pamyabumenyi
+SentencePiece BPE 32k (our corpus)	ubushakashatsi	ubushakashatsi	u|bu|shakashatsi
+SentencePiece BPE 32k (our corpus)	ibitekerezo	ibitekerezo	i|bi|tekerezo
+SentencePiece BPE 32k (our corpus)	abanyarwanda	abanyarwanda	a|ba|nyarwanda
+SentencePiece BPE 32k (our corpus)	utuntu	utuntu	u|tu|ntu
+SentencePiece BPE 32k (our corpus)	abanyamakuru	abanyamakuru	a|ba|nyamakuru
+SentencePiece BPE 32k (our corpus)	murakoze	murakoze	mu|ra|koz|e
+SentencePiece BPE 32k (our corpus)	mwaramutse	mwaramutse	mw|a|ramuts|e
+SentencePiece BPE 32k (our corpus)	ndagukunda	nda|gukunda	n|da|gu|kund|a
+SentencePiece BPE 32k (our corpus)	ndabakunda	ndaba|kunda	n|da|ba|kund|a
+SentencePiece BPE 32k (our corpus)	kwiga	kwiga	kw|ig|a
+SentencePiece BPE 32k (our corpus)	gukora	gukora	gu|kor|a
+SentencePiece BPE 32k (our corpus)	kuvuga	kuvuga	ku|vug|a
+SentencePiece BPE 32k (our corpus)	gutekereza	gutekereza	gu|tekerez|a
+SentencePiece BPE 32k (our corpus)	yagize	yagize	y|a|giz|e
+SentencePiece BPE 32k (our corpus)	twagiye	twagiye	tw|a|gi|ye
+SentencePiece BPE 32k (our corpus)	ntitwagiye	ntitwa|giye	nti|tw|a|gi|ye
+SentencePiece BPE 32k (our corpus)	sinumva	sin|umva	si|n|umv|a
+SentencePiece BPE 32k (our corpus)	turakora	tura|kora	tu|ra|kor|a
+SentencePiece BPE 32k (our corpus)	barabikoze	bara|bikoze	ba|ra|bi|koz|e
+SentencePiece BPE 32k (our corpus)	twarahamubonye	twara|hamu|bonye	tw|ara|ha|mu|bon|ye
+SentencePiece BPE 32k (our corpus)	biradutangaza	bira|du|tangaza	bi|ra|du|tangaz|a
+SentencePiece BPE 32k (our corpus)	barakoresha	bara|koresha	ba|ra|kor|esh|a
+SentencePiece BPE 32k (our corpus)	gukoreshwa	gukoreshwa	gu|kor|esh|w|a
+SentencePiece BPE 32k (our corpus)	gukorera	gukorera	gu|kor|er|a
+SentencePiece BPE 32k (our corpus)	bakorana	bakorana	ba|kor|an|a
+SentencePiece BPE 32k (our corpus)	kubwira	kubwira	ku|bwir|a
+SentencePiece BPE 32k (our corpus)	nkubwire	nku|bwire	n|ku|bwir|e
+SentencePiece BPE 32k (our corpus)	ntimucikwe	ntimu|cikwe	nti|mu|cik|w|e
+SentencePiece BPE 32k (our corpus)	mudufashe	mudu|fashe	mu|du|fash|e
+SentencePiece BPE 32k (our corpus)	ndabona	ndabona	n|da|bon|a
+SentencePiece BPE 32k (our corpus)	wasanga	wasanga	w|a|sang|a
+SentencePiece BPE 32k (our corpus)	umbwire	um|bwire	u|m|bwir|e
+SentencePiece BPE 32k (our corpus)	uravuze	ura|vuze	u|ra|vuz|e
+SentencePiece BPE 32k (our corpus)	ndakurahiye	nda|kura|hiye	n|da|ku|rahiy|e
+SentencePiece BPE 32k (our corpus)	dutegereze	du|tegereze	du|tegerez|e
+SentencePiece BPE 32k (our corpus)	tuzatsinda	tuza|tsinda	tu|za|tsind|a
+SentencePiece BPE 32k (our corpus)	ntucikwe	ntu|cikwe	nt|u|cik|w|e
+SentencePiece BPE 32k (our corpus)	kugaragara	kugaragara	ku|garagar|a
+SentencePiece BPE 32k (our corpus)	byagaragaye	byagaragaye	by|a|garagay|e
+SentencePiece BPE 32k (our corpus)	bitandukanye	bitandukanye	bi|tanduk|an|ye
+SentencePiece BPE 32k (our corpus)	yatsinze	yatsinze	y|a|tsinz|e
+SentencePiece BPE 32k (our corpus)	sindohoka	sin|dohoka	si|n|dohok|a
+SentencePiece BPE 32k (our corpus)	mbifurije	mbi|furije	m|bi|furij|e
+SentencePiece BPE 32k (our corpus)	ndakwinginze	nda|kw|ing|in|ze	n|da|kw|inginz|e
+SentencePiece BPE 32k (our corpus)	yashinzwe	yashinzwe	y|a|shinz|w|e
+SentencePiece BPE 32k (our corpus)	bazakomeza	bazakomeza	ba|za|komez|a
+SentencePiece BPE 32k (our corpus)	wacu	wacu	w|acu
+SentencePiece BPE 32k (our corpus)	byanjye	byanjye	by|anjye
+SentencePiece BPE 32k (our corpus)	zanyu	zan|yu	z|anyu
+SentencePiece BPE 32k (our corpus)	byiza	byiza	by|iza
+SentencePiece BPE 32k (our corpus)	mwiza	mwiza	mw|iza
+SentencePiece BPE 32k (our corpus)	kinini	kinini	ki|nini
+SentencePiece BPE 32k (our corpus)	babiri	babiri	ba|biri
+SentencePiece BPE 32k (our corpus)	bitatu	bitatu	bi|tatu
+SentencePiece BPE 32k (our corpus)	mwese	mwese	mw|ese
+SentencePiece BPE 32k (our corpus)	gupostinga	gu|po|stin|ga	gu|posting|a
+SentencePiece BPE 32k (our corpus)	kubafollowinga	kuba|fo|llo|win|ga	ku|ba|following|a
+SentencePiece BPE 32k (our corpus)	wagufollowinga	wa|gu|fo|llo|win|ga	w|a|gu|following|a
+SentencePiece BPE 32k (our corpus)	batamfollowinga	bata|m|fo|llo|win|ga	ba|ta|m|following|a
+SentencePiece BPE 32k (our corpus)	yaramubookinze	yaramu|boo|kin|ze	y|ara|mu|bookinz|e
+SentencePiece BPE 32k (our corpus)	baraziprintinga	barazi|prin|tin|ga	ba|ra|zi|printing|a
+SentencePiece BPE 32k (our corpus)	barazidowniloadinga	barazi|dow|ni|lo|ad|inga	ba|ra|zi|downiloading|a
+SentencePiece BPE 32k (our corpus)	kumarkinga	kuma|r|kin|ga	ku|marking|a
+SentencePiece BPE 32k (our corpus)	gutappinga	guta|p|pinga	gu|tapping|a
+SentencePiece BPE 32k (our corpus)	bascamminga	bas|ca|m|min|ga	ba|scamming|a
+SentencePiece BPE 32k (our corpus)	urankotinze	uran|ko|tinze	u|ra|n|kotinz|e
+SentencePiece BPE 32k (our corpus)	wasafarinze	wasa|fa|rinze	w|a|safarinz|e
+SentencePiece BPE 32k (our corpus)	turikumwe	turi|kumwe	tu|ri|kumwe
+SentencePiece BPE 32k (our corpus)	uziko	uziko	u|zi|ko
+SentencePiece BPE 32k (our corpus)	ntakuntu	nta|kuntu	nta|ku|ntu
+SentencePiece BPE 32k (our corpus)	ubuse	ubuse	ubu|se
+SentencePiece BPE 32k (our corpus)	nange	nan|ge	na|nge
+SentencePiece BPE 32k (our corpus)	ngewe	nge|we	nge|we
+SentencePiece BPE 32k (our corpus)	kdi	kdi	kdi
+SentencePiece BPE 32k (our corpus)	kbs	kbs	kbs
+SentencePiece BPE 32k (our corpus)	bro	bro	bro
+SentencePiece UNIGRAM 32k (our corpus)	umuntu	umuntu	u|mu|ntu
+SentencePiece UNIGRAM 32k (our corpus)	abantu	abantu	a|ba|ntu
+SentencePiece UNIGRAM 32k (our corpus)	umwana	umwana	u|mw|ana
+SentencePiece UNIGRAM 32k (our corpus)	abana	abana	a|b|ana
+SentencePiece UNIGRAM 32k (our corpus)	igihugu	igihugu	i|gi|hugu
+SentencePiece UNIGRAM 32k (our corpus)	ibihugu	ibihugu	i|bi|hugu
+SentencePiece UNIGRAM 32k (our corpus)	inka	inka	i|n|ka
+SentencePiece UNIGRAM 32k (our corpus)	imbwa	imbwa	i|m|bwa
+SentencePiece UNIGRAM 32k (our corpus)	amazi	amazi	a|ma|zi
+SentencePiece UNIGRAM 32k (our corpus)	ijambo	ijambo	i|jambo
+SentencePiece UNIGRAM 32k (our corpus)	amagambo	amagambo	a|ma|gambo
+SentencePiece UNIGRAM 32k (our corpus)	urugendo	urugendo	u|ru|gendo
+SentencePiece UNIGRAM 32k (our corpus)	akazi	akazi	a|ka|zi
+SentencePiece UNIGRAM 32k (our corpus)	ubuzima	ubuzima	u|bu|zima
+SentencePiece UNIGRAM 32k (our corpus)	ukuboko	ukuboko	u|ku|boko
+SentencePiece UNIGRAM 32k (our corpus)	ahantu	ahantu	a|ha|ntu
+SentencePiece UNIGRAM 32k (our corpus)	imisozi	imisozi	i|mi|sozi
+SentencePiece UNIGRAM 32k (our corpus)	icyumba	icyumba	i|cy|umba
+SentencePiece UNIGRAM 32k (our corpus)	ibyumba	ibyumba	i|by|umba
+SentencePiece UNIGRAM 32k (our corpus)	abanyeshuri	abanyeshuri	a|ba|nyeshuri
+SentencePiece UNIGRAM 32k (our corpus)	amafaranga	amafaranga	a|ma|faranga
+SentencePiece UNIGRAM 32k (our corpus)	uburenganzira	uburenganzira	u|bu|renganzira
+SentencePiece UNIGRAM 32k (our corpus)	urubyiruko	urubyiruko	u|ru|byiruko
+SentencePiece UNIGRAM 32k (our corpus)	impamyabumenyi	impamyabumenyi	i|m|pamyabumenyi
+SentencePiece UNIGRAM 32k (our corpus)	ubushakashatsi	ubushakashatsi	u|bu|shakashatsi
+SentencePiece UNIGRAM 32k (our corpus)	ibitekerezo	ibitekerezo	i|bi|tekerezo
+SentencePiece UNIGRAM 32k (our corpus)	abanyarwanda	abanyarwanda	a|ba|nyarwanda
+SentencePiece UNIGRAM 32k (our corpus)	utuntu	utuntu	u|tu|ntu
+SentencePiece UNIGRAM 32k (our corpus)	abanyamakuru	abanyamakuru	a|ba|nyamakuru
+SentencePiece UNIGRAM 32k (our corpus)	murakoze	murakoze	mu|ra|koz|e
+SentencePiece UNIGRAM 32k (our corpus)	mwaramutse	mwaramutse	mw|a|ramuts|e
+SentencePiece UNIGRAM 32k (our corpus)	ndagukunda	nda|gukunda	n|da|gu|kund|a
+SentencePiece UNIGRAM 32k (our corpus)	ndabakunda	nda|bakunda	n|da|ba|kund|a
+SentencePiece UNIGRAM 32k (our corpus)	kwiga	kwiga	kw|ig|a
+SentencePiece UNIGRAM 32k (our corpus)	gukora	gukora	gu|kor|a
+SentencePiece UNIGRAM 32k (our corpus)	kuvuga	kuvuga	ku|vug|a
+SentencePiece UNIGRAM 32k (our corpus)	gutekereza	gutekereza	gu|tekerez|a
+SentencePiece UNIGRAM 32k (our corpus)	yagize	yagize	y|a|giz|e
+SentencePiece UNIGRAM 32k (our corpus)	twagiye	twagiye	tw|a|gi|ye
+SentencePiece UNIGRAM 32k (our corpus)	ntitwagiye	ntitwa|giye	nti|tw|a|gi|ye
+SentencePiece UNIGRAM 32k (our corpus)	sinumva	sin|umva	si|n|umv|a
+SentencePiece UNIGRAM 32k (our corpus)	turakora	tura|kora	tu|ra|kor|a
+SentencePiece UNIGRAM 32k (our corpus)	barabikoze	b|arabikoze	ba|ra|bi|koz|e
+SentencePiece UNIGRAM 32k (our corpus)	twarahamubonye	twa|rah|amubonye	tw|ara|ha|mu|bon|ye
+SentencePiece UNIGRAM 32k (our corpus)	biradutangaza	bira|du|tangaza	bi|ra|du|tangaz|a
+SentencePiece UNIGRAM 32k (our corpus)	barakoresha	bara|koresha	ba|ra|kor|esh|a
+SentencePiece UNIGRAM 32k (our corpus)	gukoreshwa	gukoreshwa	gu|kor|esh|w|a
+SentencePiece UNIGRAM 32k (our corpus)	gukorera	gukorera	gu|kor|er|a
+SentencePiece UNIGRAM 32k (our corpus)	bakorana	bakorana	ba|kor|an|a
+SentencePiece UNIGRAM 32k (our corpus)	kubwira	kubwira	ku|bwir|a
+SentencePiece UNIGRAM 32k (our corpus)	nkubwire	nku|bwire	n|ku|bwir|e
+SentencePiece UNIGRAM 32k (our corpus)	ntimucikwe	ntimucikwe	nti|mu|cik|w|e
+SentencePiece UNIGRAM 32k (our corpus)	mudufashe	mu|dufashe	mu|du|fash|e
+SentencePiece UNIGRAM 32k (our corpus)	ndabona	ndabona	n|da|bon|a
+SentencePiece UNIGRAM 32k (our corpus)	wasanga	wasanga	w|a|sang|a
+SentencePiece UNIGRAM 32k (our corpus)	umbwire	u|mbwire	u|m|bwir|e
+SentencePiece UNIGRAM 32k (our corpus)	uravuze	ura|vuze	u|ra|vuz|e
+SentencePiece UNIGRAM 32k (our corpus)	ndakurahiye	nda|ku|rahiye	n|da|ku|rahiy|e
+SentencePiece UNIGRAM 32k (our corpus)	dutegereze	du|tegereze	du|tegerez|e
+SentencePiece UNIGRAM 32k (our corpus)	tuzatsinda	tu|zatsinda	tu|za|tsind|a
+SentencePiece UNIGRAM 32k (our corpus)	ntucikwe	ntu|ci|kwe	nt|u|cik|w|e
+SentencePiece UNIGRAM 32k (our corpus)	kugaragara	kugaragara	ku|garagar|a
+SentencePiece UNIGRAM 32k (our corpus)	byagaragaye	byagaragaye	by|a|garagay|e
+SentencePiece UNIGRAM 32k (our corpus)	bitandukanye	bitandukanye	bi|tanduk|an|ye
+SentencePiece UNIGRAM 32k (our corpus)	yatsinze	yatsinze	y|a|tsinz|e
+SentencePiece UNIGRAM 32k (our corpus)	sindohoka	sindohoka	si|n|dohok|a
+SentencePiece UNIGRAM 32k (our corpus)	mbifurije	mbifuri|je	m|bi|furij|e
+SentencePiece UNIGRAM 32k (our corpus)	ndakwinginze	nda|kw|ing|i|nze	n|da|kw|inginz|e
+SentencePiece UNIGRAM 32k (our corpus)	yashinzwe	yashinzwe	y|a|shinz|w|e
+SentencePiece UNIGRAM 32k (our corpus)	bazakomeza	bazakomeza	ba|za|komez|a
+SentencePiece UNIGRAM 32k (our corpus)	wacu	wacu	w|acu
+SentencePiece UNIGRAM 32k (our corpus)	byanjye	byanjye	by|anjye
+SentencePiece UNIGRAM 32k (our corpus)	zanyu	za|nyu	z|anyu
+SentencePiece UNIGRAM 32k (our corpus)	byiza	byiza	by|iza
+SentencePiece UNIGRAM 32k (our corpus)	mwiza	mwiza	mw|iza
+SentencePiece UNIGRAM 32k (our corpus)	kinini	kinini	ki|nini
+SentencePiece UNIGRAM 32k (our corpus)	babiri	babiri	ba|biri
+SentencePiece UNIGRAM 32k (our corpus)	bitatu	bitatu	bi|tatu
+SentencePiece UNIGRAM 32k (our corpus)	mwese	mwese	mw|ese
+SentencePiece UNIGRAM 32k (our corpus)	gupostinga	gu|post|ing|a	gu|posting|a
+SentencePiece UNIGRAM 32k (our corpus)	kubafollowinga	kuba|follow|ing|a	ku|ba|following|a
+SentencePiece UNIGRAM 32k (our corpus)	wagufollowinga	wa|gu|follow|ing|a	w|a|gu|following|a
+SentencePiece UNIGRAM 32k (our corpus)	batamfollowinga	bata|m|follow|ing|a	ba|ta|m|following|a
+SentencePiece UNIGRAM 32k (our corpus)	yaramubookinze	yaramu|book|i|nze	y|ara|mu|bookinz|e
+SentencePiece UNIGRAM 32k (our corpus)	baraziprintinga	barazi|print|ing|a	ba|ra|zi|printing|a
+SentencePiece UNIGRAM 32k (our corpus)	barazidowniloadinga	barazi|down|ilo|a|ding|a	ba|ra|zi|downiloading|a
+SentencePiece UNIGRAM 32k (our corpus)	kumarkinga	ku|mark|ing|a	ku|marking|a
+SentencePiece UNIGRAM 32k (our corpus)	gutappinga	guta|pping|a	gu|tapping|a
+SentencePiece UNIGRAM 32k (our corpus)	bascamminga	ba|s|ca|mming|a	ba|scamming|a
+SentencePiece UNIGRAM 32k (our corpus)	urankotinze	ura|nko|tinze	u|ra|n|kotinz|e
+SentencePiece UNIGRAM 32k (our corpus)	wasafarinze	wa|sa|fa|rinze	w|a|safarinz|e
+SentencePiece UNIGRAM 32k (our corpus)	turikumwe	tu|rikumwe	tu|ri|kumwe
+SentencePiece UNIGRAM 32k (our corpus)	uziko	uziko	u|zi|ko
+SentencePiece UNIGRAM 32k (our corpus)	ntakuntu	nta|ku|ntu	nta|ku|ntu
+SentencePiece UNIGRAM 32k (our corpus)	ubuse	ubu|se	ubu|se
+SentencePiece UNIGRAM 32k (our corpus)	nange	na|nge	na|nge
+SentencePiece UNIGRAM 32k (our corpus)	ngewe	ngewe	nge|we
+SentencePiece UNIGRAM 32k (our corpus)	kdi	k|di	kdi
+SentencePiece UNIGRAM 32k (our corpus)	kbs	kbs	kbs
+SentencePiece UNIGRAM 32k (our corpus)	bro	bro	bro
+Morfessor 2.0 (our corpus)	umuntu	umuntu	u|mu|ntu
+Morfessor 2.0 (our corpus)	abantu	abantu	a|ba|ntu
+Morfessor 2.0 (our corpus)	umwana	umwana	u|mw|ana
+Morfessor 2.0 (our corpus)	abana	abana	a|b|ana
+Morfessor 2.0 (our corpus)	igihugu	igihugu	i|gi|hugu
+Morfessor 2.0 (our corpus)	ibihugu	ibihugu	i|bi|hugu
+Morfessor 2.0 (our corpus)	inka	inka	i|n|ka
+Morfessor 2.0 (our corpus)	imbwa	imbwa	i|m|bwa
+Morfessor 2.0 (our corpus)	amazi	amazi	a|ma|zi
+Morfessor 2.0 (our corpus)	ijambo	ijambo	i|jambo
+Morfessor 2.0 (our corpus)	amagambo	amagambo	a|ma|gambo
+Morfessor 2.0 (our corpus)	urugendo	urugendo	u|ru|gendo
+Morfessor 2.0 (our corpus)	akazi	akazi	a|ka|zi
+Morfessor 2.0 (our corpus)	ubuzima	ubuzima	u|bu|zima
+Morfessor 2.0 (our corpus)	ukuboko	ukuboko	u|ku|boko
+Morfessor 2.0 (our corpus)	ahantu	ahantu	a|ha|ntu
+Morfessor 2.0 (our corpus)	imisozi	imisozi	i|mi|sozi
+Morfessor 2.0 (our corpus)	icyumba	icyumba	i|cy|umba
+Morfessor 2.0 (our corpus)	ibyumba	ibyumba	i|by|umba
+Morfessor 2.0 (our corpus)	abanyeshuri	abanyeshuri	a|ba|nyeshuri
+Morfessor 2.0 (our corpus)	amafaranga	amafaranga	a|ma|faranga
+Morfessor 2.0 (our corpus)	uburenganzira	uburenganzira	u|bu|renganzira
+Morfessor 2.0 (our corpus)	urubyiruko	urubyiruko	u|ru|byiruko
+Morfessor 2.0 (our corpus)	impamyabumenyi	impamyabumenyi	i|m|pamyabumenyi
+Morfessor 2.0 (our corpus)	ubushakashatsi	ubushakashatsi	u|bu|shakashatsi
+Morfessor 2.0 (our corpus)	ibitekerezo	ibitekerezo	i|bi|tekerezo
+Morfessor 2.0 (our corpus)	abanyarwanda	abanyarwanda	a|ba|nyarwanda
+Morfessor 2.0 (our corpus)	utuntu	utuntu	u|tu|ntu
+Morfessor 2.0 (our corpus)	abanyamakuru	abanyamakuru	a|ba|nyamakuru
+Morfessor 2.0 (our corpus)	murakoze	murakoze	mu|ra|koz|e
+Morfessor 2.0 (our corpus)	mwaramutse	mwaramutse	mw|a|ramuts|e
+Morfessor 2.0 (our corpus)	ndagukunda	nda|gukunda	n|da|gu|kund|a
+Morfessor 2.0 (our corpus)	ndabakunda	ndabakunda	n|da|ba|kund|a
+Morfessor 2.0 (our corpus)	kwiga	kwiga	kw|ig|a
+Morfessor 2.0 (our corpus)	gukora	gukora	gu|kor|a
+Morfessor 2.0 (our corpus)	kuvuga	kuvuga	ku|vug|a
+Morfessor 2.0 (our corpus)	gutekereza	gutekereza	gu|tekerez|a
+Morfessor 2.0 (our corpus)	yagize	yagize	y|a|giz|e
+Morfessor 2.0 (our corpus)	twagiye	twagiye	tw|a|gi|ye
+Morfessor 2.0 (our corpus)	ntitwagiye	nti|twagiye	nti|tw|a|gi|ye
+Morfessor 2.0 (our corpus)	sinumva	sinumva	si|n|umv|a
+Morfessor 2.0 (our corpus)	turakora	tur|akora	tu|ra|kor|a
+Morfessor 2.0 (our corpus)	barabikoze	bar|abikoze	ba|ra|bi|koz|e
+Morfessor 2.0 (our corpus)	twarahamubonye	twara|ha|mubonye	tw|ara|ha|mu|bon|ye
+Morfessor 2.0 (our corpus)	biradutangaza	bira|dutangaza	bi|ra|du|tangaz|a
+Morfessor 2.0 (our corpus)	barakoresha	bar|akoresha	ba|ra|kor|esh|a
+Morfessor 2.0 (our corpus)	gukoreshwa	gukoreshwa	gu|kor|esh|w|a
+Morfessor 2.0 (our corpus)	gukorera	gukorera	gu|kor|er|a
+Morfessor 2.0 (our corpus)	bakorana	bakorana	ba|kor|an|a
+Morfessor 2.0 (our corpus)	kubwira	kubwira	ku|bwir|a
+Morfessor 2.0 (our corpus)	nkubwire	nk|ubwire	n|ku|bwir|e
+Morfessor 2.0 (our corpus)	ntimucikwe	ntimucikwe	nti|mu|cik|w|e
+Morfessor 2.0 (our corpus)	mudufashe	mu|dufashe	mu|du|fash|e
+Morfessor 2.0 (our corpus)	ndabona	ndabona	n|da|bon|a
+Morfessor 2.0 (our corpus)	wasanga	wasanga	w|a|sang|a
+Morfessor 2.0 (our corpus)	umbwire	umbwire	u|m|bwir|e
+Morfessor 2.0 (our corpus)	uravuze	uravuze	u|ra|vuz|e
+Morfessor 2.0 (our corpus)	ndakurahiye	ndakurahiye	n|da|ku|rahiy|e
+Morfessor 2.0 (our corpus)	dutegereze	dutegereze	du|tegerez|e
+Morfessor 2.0 (our corpus)	tuzatsinda	tuz|atsinda	tu|za|tsind|a
+Morfessor 2.0 (our corpus)	ntucikwe	ntucikwe	nt|u|cik|w|e
+Morfessor 2.0 (our corpus)	kugaragara	kugaragara	ku|garagar|a
+Morfessor 2.0 (our corpus)	byagaragaye	byagaragaye	by|a|garagay|e
+Morfessor 2.0 (our corpus)	bitandukanye	bitandukanye	bi|tanduk|an|ye
+Morfessor 2.0 (our corpus)	yatsinze	yatsinze	y|a|tsinz|e
+Morfessor 2.0 (our corpus)	sindohoka	sindohoka	si|n|dohok|a
+Morfessor 2.0 (our corpus)	mbifurije	mbifurije	m|bi|furij|e
+Morfessor 2.0 (our corpus)	ndakwinginze	ndakwinginze	n|da|kw|inginz|e
+Morfessor 2.0 (our corpus)	yashinzwe	yashinzwe	y|a|shinz|w|e
+Morfessor 2.0 (our corpus)	bazakomeza	b|azakomeza	ba|za|komez|a
+Morfessor 2.0 (our corpus)	wacu	wacu	w|acu
+Morfessor 2.0 (our corpus)	byanjye	b|yanjye	by|anjye
+Morfessor 2.0 (our corpus)	zanyu	zanyu	z|anyu
+Morfessor 2.0 (our corpus)	byiza	byiza	by|iza
+Morfessor 2.0 (our corpus)	mwiza	mwiza	mw|iza
+Morfessor 2.0 (our corpus)	kinini	kinini	ki|nini
+Morfessor 2.0 (our corpus)	babiri	babiri	ba|biri
+Morfessor 2.0 (our corpus)	bitatu	bitatu	bi|tatu
+Morfessor 2.0 (our corpus)	mwese	mwese	mw|ese
+Morfessor 2.0 (our corpus)	gupostinga	gup|os|tinga	gu|posting|a
+Morfessor 2.0 (our corpus)	kubafollowinga	kuba|follow|ing|a	ku|ba|following|a
+Morfessor 2.0 (our corpus)	wagufollowinga	wag|u|follow|ing|a	w|a|gu|following|a
+Morfessor 2.0 (our corpus)	batamfollowinga	bata|m|follow|ing|a	ba|ta|m|following|a
+Morfessor 2.0 (our corpus)	yaramubookinze	yara|mu|book|i|nze	y|ara|mu|bookinz|e
+Morfessor 2.0 (our corpus)	baraziprintinga	bara|zi|print|ing|a	ba|ra|zi|printing|a
+Morfessor 2.0 (our corpus)	barazidowniloadinga	bara|zi|down|i|loa|dinga	ba|ra|zi|downiloading|a
+Morfessor 2.0 (our corpus)	kumarkinga	kumar|king|a	ku|marking|a
+Morfessor 2.0 (our corpus)	gutappinga	gu|tappin|ga	gu|tapping|a
+Morfessor 2.0 (our corpus)	bascamminga	ba|s|cam|ming|a	ba|scamming|a
+Morfessor 2.0 (our corpus)	urankotinze	ura|n|koti|nze	u|ra|n|kotinz|e
+Morfessor 2.0 (our corpus)	wasafarinze	wa|safari|nze	w|a|safarinz|e
+Morfessor 2.0 (our corpus)	turikumwe	turikumwe	tu|ri|kumwe
+Morfessor 2.0 (our corpus)	uziko	uziko	u|zi|ko
+Morfessor 2.0 (our corpus)	ntakuntu	ntakuntu	nta|ku|ntu
+Morfessor 2.0 (our corpus)	ubuse	ubuse	ubu|se
+Morfessor 2.0 (our corpus)	nange	nange	na|nge
+Morfessor 2.0 (our corpus)	ngewe	ngewe	nge|we
+Morfessor 2.0 (our corpus)	kdi	kdi	kdi
+Morfessor 2.0 (our corpus)	kbs	kbs	kbs
+Morfessor 2.0 (our corpus)	bro	bro	bro
+kin-tokenizer (PyPI)	umuntu	umuntu	u|mu|ntu
+kin-tokenizer (PyPI)	abantu	abantu	a|ba|ntu
+kin-tokenizer (PyPI)	umwana	umwana	u|mw|ana
+kin-tokenizer (PyPI)	abana	abana	a|b|ana
+kin-tokenizer (PyPI)	igihugu	igihugu	i|gi|hugu
+kin-tokenizer (PyPI)	ibihugu	ibihugu	i|bi|hugu
+kin-tokenizer (PyPI)	inka	inka	i|n|ka
+kin-tokenizer (PyPI)	imbwa	imbwa	i|m|bwa
+kin-tokenizer (PyPI)	amazi	amazi	a|ma|zi
+kin-tokenizer (PyPI)	ijambo	ijambo	i|jambo
+kin-tokenizer (PyPI)	amagambo	amagambo	a|ma|gambo
+kin-tokenizer (PyPI)	urugendo	urugendo	u|ru|gendo
+kin-tokenizer (PyPI)	akazi	akazi	a|ka|zi
+kin-tokenizer (PyPI)	ubuzima	ubu|zima	u|bu|zima
+kin-tokenizer (PyPI)	ukuboko	uku|boko	u|ku|boko
+kin-tokenizer (PyPI)	ahantu	ahantu	a|ha|ntu
+kin-tokenizer (PyPI)	imisozi	imisozi	i|mi|sozi
+kin-tokenizer (PyPI)	icyumba	i|c|yum|ba	i|cy|umba
+kin-tokenizer (PyPI)	ibyumba	ib|yum|ba	i|by|umba
+kin-tokenizer (PyPI)	abanyeshuri	aba|nye|shu|ri	a|ba|nyeshuri
+kin-tokenizer (PyPI)	amafaranga	ama|f|aranga	a|ma|faranga
+kin-tokenizer (PyPI)	uburenganzira	ubu|renga|nzira	u|bu|renganzira
+kin-tokenizer (PyPI)	urubyiruko	uru|byi|ru|ko	u|ru|byiruko
+kin-tokenizer (PyPI)	impamyabumenyi	impa|mya|bu|menyi	i|m|pamyabumenyi
+kin-tokenizer (PyPI)	ubushakashatsi	ubu|shaka|sha|tsi	u|bu|shakashatsi
+kin-tokenizer (PyPI)	ibitekerezo	ibi|tekerezo	i|bi|tekerezo
+kin-tokenizer (PyPI)	abanyarwanda	abanyarwanda	a|ba|nyarwanda
+kin-tokenizer (PyPI)	utuntu	u|tu|ntu	u|tu|ntu
+kin-tokenizer (PyPI)	abanyamakuru	abanya|ma|kuru	a|ba|nyamakuru
+kin-tokenizer (PyPI)	murakoze	mura|koze	mu|ra|koz|e
+kin-tokenizer (PyPI)	mwaramutse	mwa|ra|mutse	mw|a|ramuts|e
+kin-tokenizer (PyPI)	ndagukunda	nda|gukunda	n|da|gu|kund|a
+kin-tokenizer (PyPI)	ndabakunda	ndaba|kunda	n|da|ba|kund|a
+kin-tokenizer (PyPI)	kwiga	kwi|ga	kw|ig|a
+kin-tokenizer (PyPI)	gukora	gukora	gu|kor|a
+kin-tokenizer (PyPI)	kuvuga	kuvuga	ku|vug|a
+kin-tokenizer (PyPI)	gutekereza	gu|tekereza	gu|tekerez|a
+kin-tokenizer (PyPI)	yagize	ya|gize	y|a|giz|e
+kin-tokenizer (PyPI)	twagiye	twa|giye	tw|a|gi|ye
+kin-tokenizer (PyPI)	ntitwagiye	nti|twa|giye	nti|tw|a|gi|ye
+kin-tokenizer (PyPI)	sinumva	sin|um|va	si|n|umv|a
+kin-tokenizer (PyPI)	turakora	tura|kora	tu|ra|kor|a
+kin-tokenizer (PyPI)	barabikoze	barabi|koze	ba|ra|bi|koz|e
+kin-tokenizer (PyPI)	twarahamubonye	twara|ha|mu|bonye	tw|ara|ha|mu|bon|ye
+kin-tokenizer (PyPI)	biradutangaza	bira|du|tanga|za	bi|ra|du|tangaz|a
+kin-tokenizer (PyPI)	barakoresha	bara|kore|sha	ba|ra|kor|esh|a
+kin-tokenizer (PyPI)	gukoreshwa	gu|kore|shwa	gu|kor|esh|w|a
+kin-tokenizer (PyPI)	gukorera	gu|korera	gu|kor|er|a
+kin-tokenizer (PyPI)	bakorana	bakora|na	ba|kor|an|a
+kin-tokenizer (PyPI)	kubwira	kubwira	ku|bwir|a
+kin-tokenizer (PyPI)	nkubwire	nku|bwire	n|ku|bwir|e
+kin-tokenizer (PyPI)	ntimucikwe	ntimu|ci|kwe	nti|mu|cik|w|e
+kin-tokenizer (PyPI)	mudufashe	mu|du|fashe	mu|du|fash|e
+kin-tokenizer (PyPI)	ndabona	nda|bona	n|da|bon|a
+kin-tokenizer (PyPI)	wasanga	wa|sanga	w|a|sang|a
+kin-tokenizer (PyPI)	umbwire	um|bwire	u|m|bwir|e
+kin-tokenizer (PyPI)	uravuze	ura|vuze	u|ra|vuz|e
+kin-tokenizer (PyPI)	ndakurahiye	nda|kura|hiye	n|da|ku|rahiy|e
+kin-tokenizer (PyPI)	dutegereze	du|tege|re|ze	du|tegerez|e
+kin-tokenizer (PyPI)	tuzatsinda	tuza|tsinda	tu|za|tsind|a
+kin-tokenizer (PyPI)	ntucikwe	ntu|ci|kwe	nt|u|cik|w|e
+kin-tokenizer (PyPI)	kugaragara	ku|garagara	ku|garagar|a
+kin-tokenizer (PyPI)	byagaragaye	bya|gara|ga|ye	by|a|garagay|e
+kin-tokenizer (PyPI)	bitandukanye	bita|ndu|kanye	bi|tanduk|an|ye
+kin-tokenizer (PyPI)	yatsinze	ya|tsinze	y|a|tsinz|e
+kin-tokenizer (PyPI)	sindohoka	s|indo|ho|ka	si|n|dohok|a
+kin-tokenizer (PyPI)	mbifurije	mbi|fu|rije	m|bi|furij|e
+kin-tokenizer (PyPI)	ndakwinginze	nda|k|win|g|in|ze	n|da|kw|inginz|e
+kin-tokenizer (PyPI)	yashinzwe	ya|shin|zwe	y|a|shinz|w|e
+kin-tokenizer (PyPI)	bazakomeza	baza|komeza	ba|za|komez|a
+kin-tokenizer (PyPI)	wacu	wacu	w|acu
+kin-tokenizer (PyPI)	byanjye	bya|njye	by|anjye
+kin-tokenizer (PyPI)	zanyu	za|nyu	z|anyu
+kin-tokenizer (PyPI)	byiza	byi|za	by|iza
+kin-tokenizer (PyPI)	mwiza	mwiza	mw|iza
+kin-tokenizer (PyPI)	kinini	kinini	ki|nini
+kin-tokenizer (PyPI)	babiri	babiri	ba|biri
+kin-tokenizer (PyPI)	bitatu	bita|tu	bi|tatu
+kin-tokenizer (PyPI)	mwese	mwe|se	mw|ese
+kin-tokenizer (PyPI)	gupostinga	gu|p|o|s|t|inga	gu|posting|a
+kin-tokenizer (PyPI)	kubafollowinga	kuba|fo|l|l|o|w|inga	ku|ba|following|a
+kin-tokenizer (PyPI)	wagufollowinga	wa|gu|fo|l|l|o|w|inga	w|a|gu|following|a
+kin-tokenizer (PyPI)	batamfollowinga	bata|mf|o|l|l|o|w|inga	ba|ta|m|following|a
+kin-tokenizer (PyPI)	yaramubookinze	yara|mu|bo|o|kin|ze	y|ara|mu|bookinz|e
+kin-tokenizer (PyPI)	baraziprintinga	barazi|p|ri|n|t|inga	ba|ra|zi|printing|a
+kin-tokenizer (PyPI)	barazidowniloadinga	barazi|do|w|ni|l|o|a|d|inga	ba|ra|zi|downiloading|a
+kin-tokenizer (PyPI)	kumarkinga	ku|ma|r|kinga	ku|marking|a
+kin-tokenizer (PyPI)	gutappinga	guta|p|p|inga	gu|tapping|a
+kin-tokenizer (PyPI)	bascamminga	ba|s|ca|m|m|inga	ba|scamming|a
+kin-tokenizer (PyPI)	urankotinze	ura|nko|tinze	u|ra|n|kotinz|e
+kin-tokenizer (PyPI)	wasafarinze	wa|sa|f|ari|nze	w|a|safarinz|e
+kin-tokenizer (PyPI)	turikumwe	turi|kumwe	tu|ri|kumwe
+kin-tokenizer (PyPI)	uziko	uzi|ko	u|zi|ko
+kin-tokenizer (PyPI)	ntakuntu	nta|ku|ntu	nta|ku|ntu
+kin-tokenizer (PyPI)	ubuse	ubu|se	ubu|se
+kin-tokenizer (PyPI)	nange	na|nge	na|nge
+kin-tokenizer (PyPI)	ngewe	nge|we	nge|we
+kin-tokenizer (PyPI)	kdi	k|d|i	kdi
+kin-tokenizer (PyPI)	kbs	k|b|s	kbs
+kin-tokenizer (PyPI)	bro	b|ro	bro
+KinyaBERT-large tokenizer (HF)	umuntu	umuntu	u|mu|ntu
+KinyaBERT-large tokenizer (HF)	abantu	abantu	a|ba|ntu
+KinyaBERT-large tokenizer (HF)	umwana	umwana	u|mw|ana
+KinyaBERT-large tokenizer (HF)	abana	abana	a|b|ana
+KinyaBERT-large tokenizer (HF)	igihugu	igihugu	i|gi|hugu
+KinyaBERT-large tokenizer (HF)	ibihugu	ibihugu	i|bi|hugu
+KinyaBERT-large tokenizer (HF)	inka	inka	i|n|ka
+KinyaBERT-large tokenizer (HF)	imbwa	imbwa	i|m|bwa
+KinyaBERT-large tokenizer (HF)	amazi	amazi	a|ma|zi
+KinyaBERT-large tokenizer (HF)	ijambo	ijambo	i|jambo
+KinyaBERT-large tokenizer (HF)	amagambo	amagambo	a|ma|gambo
+KinyaBERT-large tokenizer (HF)	urugendo	urugendo	u|ru|gendo
+KinyaBERT-large tokenizer (HF)	akazi	akazi	a|ka|zi
+KinyaBERT-large tokenizer (HF)	ubuzima	ubuzima	u|bu|zima
+KinyaBERT-large tokenizer (HF)	ukuboko	ukuboko	u|ku|boko
+KinyaBERT-large tokenizer (HF)	ahantu	ahantu	a|ha|ntu
+KinyaBERT-large tokenizer (HF)	imisozi	imisozi	i|mi|sozi
+KinyaBERT-large tokenizer (HF)	icyumba	icyumba	i|cy|umba
+KinyaBERT-large tokenizer (HF)	ibyumba	ibyumba	i|by|umba
+KinyaBERT-large tokenizer (HF)	abanyeshuri	abanyeshuri	a|ba|nyeshuri
+KinyaBERT-large tokenizer (HF)	amafaranga	amafaranga	a|ma|faranga
+KinyaBERT-large tokenizer (HF)	uburenganzira	uburenganzira	u|bu|renganzira
+KinyaBERT-large tokenizer (HF)	urubyiruko	urubyiruko	u|ru|byiruko
+KinyaBERT-large tokenizer (HF)	impamyabumenyi	impamyabumenyi	i|m|pamyabumenyi
+KinyaBERT-large tokenizer (HF)	ubushakashatsi	ubushakashatsi	u|bu|shakashatsi
+KinyaBERT-large tokenizer (HF)	ibitekerezo	ibitekerezo	i|bi|tekerezo
+KinyaBERT-large tokenizer (HF)	abanyarwanda	abanyarwanda	a|ba|nyarwanda
+KinyaBERT-large tokenizer (HF)	utuntu	utuntu	u|tu|ntu
+KinyaBERT-large tokenizer (HF)	abanyamakuru	abanyamakuru	a|ba|nyamakuru
+KinyaBERT-large tokenizer (HF)	murakoze	murakoze	mu|ra|koz|e
+KinyaBERT-large tokenizer (HF)	mwaramutse	mwaramutse	mw|a|ramuts|e
+KinyaBERT-large tokenizer (HF)	ndagukunda	ndagukunda	n|da|gu|kund|a
+KinyaBERT-large tokenizer (HF)	ndabakunda	ndaba|kunda	n|da|ba|kund|a
+KinyaBERT-large tokenizer (HF)	kwiga	kwiga	kw|ig|a
+KinyaBERT-large tokenizer (HF)	gukora	gukora	gu|kor|a
+KinyaBERT-large tokenizer (HF)	kuvuga	kuvuga	ku|vug|a
+KinyaBERT-large tokenizer (HF)	gutekereza	gutekereza	gu|tekerez|a
+KinyaBERT-large tokenizer (HF)	yagize	yagize	y|a|giz|e
+KinyaBERT-large tokenizer (HF)	twagiye	twagiye	tw|a|gi|ye
+KinyaBERT-large tokenizer (HF)	ntitwagiye	ntitwa|giye	nti|tw|a|gi|ye
+KinyaBERT-large tokenizer (HF)	sinumva	sinumva	si|n|umv|a
+KinyaBERT-large tokenizer (HF)	turakora	tura|kora	tu|ra|kor|a
+KinyaBERT-large tokenizer (HF)	barabikoze	barabi|koze	ba|ra|bi|koz|e
+KinyaBERT-large tokenizer (HF)	twarahamubonye	twara|hamu|bonye	tw|ara|ha|mu|bon|ye
+KinyaBERT-large tokenizer (HF)	biradutangaza	biradu|tangaza	bi|ra|du|tangaz|a
+KinyaBERT-large tokenizer (HF)	barakoresha	bara|koresha	ba|ra|kor|esh|a
+KinyaBERT-large tokenizer (HF)	gukoreshwa	gukoreshwa	gu|kor|esh|w|a
+KinyaBERT-large tokenizer (HF)	gukorera	gukorera	gu|kor|er|a
+KinyaBERT-large tokenizer (HF)	bakorana	bakorana	ba|kor|an|a
+KinyaBERT-large tokenizer (HF)	kubwira	kubwira	ku|bwir|a
+KinyaBERT-large tokenizer (HF)	nkubwire	nkubwire	n|ku|bwir|e
+KinyaBERT-large tokenizer (HF)	ntimucikwe	ntimu|cikwe	nti|mu|cik|w|e
+KinyaBERT-large tokenizer (HF)	mudufashe	mudufashe	mu|du|fash|e
+KinyaBERT-large tokenizer (HF)	ndabona	ndabona	n|da|bon|a
+KinyaBERT-large tokenizer (HF)	wasanga	wasanga	w|a|sang|a
+KinyaBERT-large tokenizer (HF)	umbwire	um|bwire	u|m|bwir|e
+KinyaBERT-large tokenizer (HF)	uravuze	ura|vuze	u|ra|vuz|e
+KinyaBERT-large tokenizer (HF)	ndakurahiye	ndaku|rahi|ye	n|da|ku|rahiy|e
+KinyaBERT-large tokenizer (HF)	dutegereze	dutegereze	du|tegerez|e
+KinyaBERT-large tokenizer (HF)	tuzatsinda	tuza|tsinda	tu|za|tsind|a
+KinyaBERT-large tokenizer (HF)	ntucikwe	ntu|cikwe	nt|u|cik|w|e
+KinyaBERT-large tokenizer (HF)	kugaragara	kugaragara	ku|garagar|a
+KinyaBERT-large tokenizer (HF)	byagaragaye	byagaragaye	by|a|garagay|e
+KinyaBERT-large tokenizer (HF)	bitandukanye	bitandukanye	bi|tanduk|an|ye
+KinyaBERT-large tokenizer (HF)	yatsinze	yatsinze	y|a|tsinz|e
+KinyaBERT-large tokenizer (HF)	sindohoka	sin|do|hoka	si|n|dohok|a
+KinyaBERT-large tokenizer (HF)	mbifurije	mbi|furije	m|bi|furij|e
+KinyaBERT-large tokenizer (HF)	ndakwinginze	ndakwinginze	n|da|kw|inginz|e
+KinyaBERT-large tokenizer (HF)	yashinzwe	yashinzwe	y|a|shinz|w|e
+KinyaBERT-large tokenizer (HF)	bazakomeza	bazakomeza	ba|za|komez|a
+KinyaBERT-large tokenizer (HF)	wacu	wacu	w|acu
+KinyaBERT-large tokenizer (HF)	byanjye	byanjye	by|anjye
+KinyaBERT-large tokenizer (HF)	zanyu	zanyu	z|anyu
+KinyaBERT-large tokenizer (HF)	byiza	byiza	by|iza
+KinyaBERT-large tokenizer (HF)	mwiza	mwiza	mw|iza
+KinyaBERT-large tokenizer (HF)	kinini	kinini	ki|nini
+KinyaBERT-large tokenizer (HF)	babiri	babiri	ba|biri
+KinyaBERT-large tokenizer (HF)	bitatu	bitatu	bi|tatu
+KinyaBERT-large tokenizer (HF)	mwese	mwese	mw|ese
+KinyaBERT-large tokenizer (HF)	gupostinga	gu|post|inga	gu|posting|a
+KinyaBERT-large tokenizer (HF)	kubafollowinga	kuba|fo|llow|inga	ku|ba|following|a
+KinyaBERT-large tokenizer (HF)	wagufollowinga	wagu|fo|llow|inga	w|a|gu|following|a
+KinyaBERT-large tokenizer (HF)	batamfollowinga	bata|m|fo|llow|inga	ba|ta|m|following|a
+KinyaBERT-large tokenizer (HF)	yaramubookinze	yaramu|book|inze	y|ara|mu|bookinz|e
+KinyaBERT-large tokenizer (HF)	baraziprintinga	barazi|pri|nti|nga	ba|ra|zi|printing|a
+KinyaBERT-large tokenizer (HF)	barazidowniloadinga	barazi|down|ilo|ad|inga	ba|ra|zi|downiloading|a
+KinyaBERT-large tokenizer (HF)	kumarkinga	kuma|rk|inga	ku|marking|a
+KinyaBERT-large tokenizer (HF)	gutappinga	guta|pping|a	gu|tapping|a
+KinyaBERT-large tokenizer (HF)	bascamminga	bas|ca|mming|a	ba|scamming|a
+KinyaBERT-large tokenizer (HF)	urankotinze	uran|ko|tinze	u|ra|n|kotinz|e
+KinyaBERT-large tokenizer (HF)	wasafarinze	wasa|fari|nze	w|a|safarinz|e
+KinyaBERT-large tokenizer (HF)	turikumwe	turi|kumwe	tu|ri|kumwe
+KinyaBERT-large tokenizer (HF)	uziko	uziko	u|zi|ko
+KinyaBERT-large tokenizer (HF)	ntakuntu	ntaku|ntu	nta|ku|ntu
+KinyaBERT-large tokenizer (HF)	ubuse	ubuse	ubu|se
+KinyaBERT-large tokenizer (HF)	nange	nange	na|nge
+KinyaBERT-large tokenizer (HF)	ngewe	ngewe	nge|we
+KinyaBERT-large tokenizer (HF)	kdi	kdi	kdi
+KinyaBERT-large tokenizer (HF)	kbs	kbs	kbs
+KinyaBERT-large tokenizer (HF)	bro	bro	bro
+XLM-R tokenizer (multilingual)	umuntu	umuntu	u|mu|ntu
+XLM-R tokenizer (multilingual)	abantu	abantu	a|ba|ntu
+XLM-R tokenizer (multilingual)	umwana	um|wana	u|mw|ana
+XLM-R tokenizer (multilingual)	abana	a|bana	a|b|ana
+XLM-R tokenizer (multilingual)	igihugu	i|gi|hu|gu	i|gi|hugu
+XLM-R tokenizer (multilingual)	ibihugu	i|bih|ugu	i|bi|hugu
+XLM-R tokenizer (multilingual)	inka	in|ka	i|n|ka
+XLM-R tokenizer (multilingual)	imbwa	i|mbwa	i|m|bwa
+XLM-R tokenizer (multilingual)	amazi	ama|zi	a|ma|zi
+XLM-R tokenizer (multilingual)	ijambo	i|ja|mbo	i|jambo
+XLM-R tokenizer (multilingual)	amagambo	a|maga|mbo	a|ma|gambo
+XLM-R tokenizer (multilingual)	urugendo	u|rug|endo	u|ru|gendo
+XLM-R tokenizer (multilingual)	akazi	a|kazi	a|ka|zi
+XLM-R tokenizer (multilingual)	ubuzima	ubu|zima	u|bu|zima
+XLM-R tokenizer (multilingual)	ukuboko	uku|bo|ko	u|ku|boko
+XLM-R tokenizer (multilingual)	ahantu	ah|antu	a|ha|ntu
+XLM-R tokenizer (multilingual)	imisozi	im|iso|zi	i|mi|sozi
+XLM-R tokenizer (multilingual)	icyumba	i|cy|umba	i|cy|umba
+XLM-R tokenizer (multilingual)	ibyumba	i|by|umba	i|by|umba
+XLM-R tokenizer (multilingual)	abanyeshuri	abanye|s|huri	a|ba|nyeshuri
+XLM-R tokenizer (multilingual)	amafaranga	ama|fa|ranga	a|ma|faranga
+XLM-R tokenizer (multilingual)	uburenganzira	u|bur|engan|zi|ra	u|bu|renganzira
+XLM-R tokenizer (multilingual)	urubyiruko	u|rub|yir|uko	u|ru|byiruko
+XLM-R tokenizer (multilingual)	impamyabumenyi	imp|amy|abu|meny|i	i|m|pamyabumenyi
+XLM-R tokenizer (multilingual)	ubushakashatsi	ubu|shak|asha|tsi	u|bu|shakashatsi
+XLM-R tokenizer (multilingual)	ibitekerezo	i|bite|kere|zo	i|bi|tekerezo
+XLM-R tokenizer (multilingual)	abanyarwanda	aba|nya|rwa|nda	a|ba|nyarwanda
+XLM-R tokenizer (multilingual)	utuntu	ut|untu	u|tu|ntu
+XLM-R tokenizer (multilingual)	abanyamakuru	a|ban|yama|kuru	a|ba|nyamakuru
+XLM-R tokenizer (multilingual)	murakoze	mu|rako|ze	mu|ra|koz|e
+XLM-R tokenizer (multilingual)	mwaramutse	mwa|ram|ut|se	mw|a|ramuts|e
+XLM-R tokenizer (multilingual)	ndagukunda	n|dag|uku|nda	n|da|gu|kund|a
+XLM-R tokenizer (multilingual)	ndabakunda	nda|bak|unda	n|da|ba|kund|a
+XLM-R tokenizer (multilingual)	kwiga	kwi|ga	kw|ig|a
+XLM-R tokenizer (multilingual)	gukora	gu|kora	gu|kor|a
+XLM-R tokenizer (multilingual)	kuvuga	ku|vu|ga	ku|vug|a
+XLM-R tokenizer (multilingual)	gutekereza	gute|ke|reza	gu|tekerez|a
+XLM-R tokenizer (multilingual)	yagize	ya|gi|ze	y|a|giz|e
+XLM-R tokenizer (multilingual)	twagiye	twa|gi|ye	tw|a|gi|ye
+XLM-R tokenizer (multilingual)	ntitwagiye	n|tit|wag|iye	nti|tw|a|gi|ye
+XLM-R tokenizer (multilingual)	sinumva	si|num|va	si|n|umv|a
+XLM-R tokenizer (multilingual)	turakora	tura|kora	tu|ra|kor|a
+XLM-R tokenizer (multilingual)	barabikoze	bara|bik|oze	ba|ra|bi|koz|e
+XLM-R tokenizer (multilingual)	twarahamubonye	twa|raha|mu|bon|ye	tw|ara|ha|mu|bon|ye
+XLM-R tokenizer (multilingual)	biradutangaza	bir|adu|tangaza	bi|ra|du|tangaz|a
+XLM-R tokenizer (multilingual)	barakoresha	bara|kor|esha	ba|ra|kor|esh|a
+XLM-R tokenizer (multilingual)	gukoreshwa	gu|ko|re|shwa	gu|kor|esh|w|a
+XLM-R tokenizer (multilingual)	gukorera	gu|kor|era	gu|kor|er|a
+XLM-R tokenizer (multilingual)	bakorana	bak|ora|na	ba|kor|an|a
+XLM-R tokenizer (multilingual)	kubwira	kub|wir|a	ku|bwir|a
+XLM-R tokenizer (multilingual)	nkubwire	nku|bw|ire	n|ku|bwir|e
+XLM-R tokenizer (multilingual)	ntimucikwe	nti|mu|ci|kwe	nti|mu|cik|w|e
+XLM-R tokenizer (multilingual)	mudufashe	mud|ufa|she	mu|du|fash|e
+XLM-R tokenizer (multilingual)	ndabona	nda|bona	n|da|bon|a
+XLM-R tokenizer (multilingual)	wasanga	was|anga	w|a|sang|a
+XLM-R tokenizer (multilingual)	umbwire	um|bw|ire	u|m|bwir|e
+XLM-R tokenizer (multilingual)	uravuze	ura|vu|ze	u|ra|vuz|e
+XLM-R tokenizer (multilingual)	ndakurahiye	nda|kura|hiye	n|da|ku|rahiy|e
+XLM-R tokenizer (multilingual)	dutegereze	dute|gere|ze	du|tegerez|e
+XLM-R tokenizer (multilingual)	tuzatsinda	tuz|ats|inda	tu|za|tsind|a
+XLM-R tokenizer (multilingual)	ntucikwe	ntu|ci|kwe	nt|u|cik|w|e
+XLM-R tokenizer (multilingual)	kugaragara	ku|gara|gara	ku|garagar|a
+XLM-R tokenizer (multilingual)	byagaragaye	by|aga|raga|ye	by|a|garagay|e
+XLM-R tokenizer (multilingual)	bitandukanye	bit|andu|kan|ye	bi|tanduk|an|ye
+XLM-R tokenizer (multilingual)	yatsinze	ya|tsin|ze	y|a|tsinz|e
+XLM-R tokenizer (multilingual)	sindohoka	sind|o|ho|ka	si|n|dohok|a
+XLM-R tokenizer (multilingual)	mbifurije	mbi|furi|je	m|bi|furij|e
+XLM-R tokenizer (multilingual)	ndakwinginze	ndak|wing|in|ze	n|da|kw|inginz|e
+XLM-R tokenizer (multilingual)	yashinzwe	ya|shin|zwe	y|a|shinz|w|e
+XLM-R tokenizer (multilingual)	bazakomeza	baza|kom|eza	ba|za|komez|a
+XLM-R tokenizer (multilingual)	wacu	wa|cu	w|acu
+XLM-R tokenizer (multilingual)	byanjye	by|anj|ye	by|anjye
+XLM-R tokenizer (multilingual)	zanyu	za|ny|u	z|anyu
+XLM-R tokenizer (multilingual)	byiza	by|iza	by|iza
+XLM-R tokenizer (multilingual)	mwiza	mw|iza	mw|iza
+XLM-R tokenizer (multilingual)	kinini	kini|ni	ki|nini
+XLM-R tokenizer (multilingual)	babiri	babi|ri	ba|biri
+XLM-R tokenizer (multilingual)	bitatu	bi|tatu	bi|tatu
+XLM-R tokenizer (multilingual)	mwese	mw|ese	mw|ese
+XLM-R tokenizer (multilingual)	gupostinga	gu|post|inga	gu|posting|a
+XLM-R tokenizer (multilingual)	kubafollowinga	kuba|follow|inga	ku|ba|following|a
+XLM-R tokenizer (multilingual)	wagufollowinga	wa|gu|follow|inga	w|a|gu|following|a
+XLM-R tokenizer (multilingual)	batamfollowinga	bata|m|follow|inga	ba|ta|m|following|a
+XLM-R tokenizer (multilingual)	yaramubookinze	yara|mu|book|in|ze	y|ara|mu|bookinz|e
+XLM-R tokenizer (multilingual)	baraziprintinga	bara|zi|print|inga	ba|ra|zi|printing|a
+XLM-R tokenizer (multilingual)	barazidowniloadinga	bara|zi|down|ilo|a|dinga	ba|ra|zi|downiloading|a
+XLM-R tokenizer (multilingual)	kumarkinga	kumar|kinga	ku|marking|a
+XLM-R tokenizer (multilingual)	gutappinga	gut|app|inga	gu|tapping|a
+XLM-R tokenizer (multilingual)	bascamminga	bas|ca|mming|a	ba|scamming|a
+XLM-R tokenizer (multilingual)	urankotinze	uran|koti|nze	u|ra|n|kotinz|e
+XLM-R tokenizer (multilingual)	wasafarinze	was|a|fari|nze	w|a|safarinz|e
+XLM-R tokenizer (multilingual)	turikumwe	turi|kum|we	tu|ri|kumwe
+XLM-R tokenizer (multilingual)	uziko	uz|iko	u|zi|ko
+XLM-R tokenizer (multilingual)	ntakuntu	n|tak|untu	nta|ku|ntu
+XLM-R tokenizer (multilingual)	ubuse	ubu|se	ubu|se
+XLM-R tokenizer (multilingual)	nange	nang|e	na|nge
+XLM-R tokenizer (multilingual)	ngewe	nge|we	nge|we
+XLM-R tokenizer (multilingual)	kdi	k|di	kdi
+XLM-R tokenizer (multilingual)	kbs	kb|s	kbs
+XLM-R tokenizer (multilingual)	bro	bro	bro
+GPT-4o tokenizer (o200k)	umuntu	umuntu	u|mu|ntu
+GPT-4o tokenizer (o200k)	abantu	abantu	a|ba|ntu
+GPT-4o tokenizer (o200k)	umwana	um|wana	u|mw|ana
+GPT-4o tokenizer (o200k)	abana	abana	a|b|ana
+GPT-4o tokenizer (o200k)	igihugu	igihugu	i|gi|hugu
+GPT-4o tokenizer (o200k)	ibihugu	ib|ihugu	i|bi|hugu
+GPT-4o tokenizer (o200k)	inka	in|ka	i|n|ka
+GPT-4o tokenizer (o200k)	imbwa	imb|wa	i|m|bwa
+GPT-4o tokenizer (o200k)	amazi	ama|zi	a|ma|zi
+GPT-4o tokenizer (o200k)	ijambo	ij|ambo	i|jambo
+GPT-4o tokenizer (o200k)	amagambo	amag|ambo	a|ma|gambo
+GPT-4o tokenizer (o200k)	urugendo	urug|endo	u|ru|gendo
+GPT-4o tokenizer (o200k)	akazi	ak|azi	a|ka|zi
+GPT-4o tokenizer (o200k)	ubuzima	ub|uzima	u|bu|zima
+GPT-4o tokenizer (o200k)	ukuboko	ukub|oko	u|ku|boko
+GPT-4o tokenizer (o200k)	ahantu	ah|antu	a|ha|ntu
+GPT-4o tokenizer (o200k)	imisozi	im|iso|zi	i|mi|sozi
+GPT-4o tokenizer (o200k)	icyumba	icy|umba	i|cy|umba
+GPT-4o tokenizer (o200k)	ibyumba	iby|umba	i|by|umba
+GPT-4o tokenizer (o200k)	abanyeshuri	abany|esh|uri	a|ba|nyeshuri
+GPT-4o tokenizer (o200k)	amafaranga	amafaranga	a|ma|faranga
+GPT-4o tokenizer (o200k)	uburenganzira	ub|ur|eng|anz|ira	u|bu|renganzira
+GPT-4o tokenizer (o200k)	urubyiruko	ur|uby|ir|uko	u|ru|byiruko
+GPT-4o tokenizer (o200k)	impamyabumenyi	imp|amy|ab|umen|yi	i|m|pamyabumenyi
+GPT-4o tokenizer (o200k)	ubushakashatsi	ubush|akash|atsi	u|bu|shakashatsi
+GPT-4o tokenizer (o200k)	ibitekerezo	ib|itekerezo	i|bi|tekerezo
+GPT-4o tokenizer (o200k)	abanyarwanda	ab|anyarwanda	a|ba|nyarwanda
+GPT-4o tokenizer (o200k)	utuntu	ut|untu	u|tu|ntu
+GPT-4o tokenizer (o200k)	abanyamakuru	abany|amakuru	a|ba|nyamakuru
+GPT-4o tokenizer (o200k)	murakoze	mur|ako|ze	mu|ra|koz|e
+GPT-4o tokenizer (o200k)	mwaramutse	m|war|amut|se	mw|a|ramuts|e
+GPT-4o tokenizer (o200k)	ndagukunda	nd|ag|uk|unda	n|da|gu|kund|a
+GPT-4o tokenizer (o200k)	ndabakunda	nd|abak|unda	n|da|ba|kund|a
+GPT-4o tokenizer (o200k)	kwiga	kw|iga	kw|ig|a
+GPT-4o tokenizer (o200k)	gukora	gukora	gu|kor|a
+GPT-4o tokenizer (o200k)	kuvuga	kuv|uga	ku|vug|a
+GPT-4o tokenizer (o200k)	gutekereza	gut|ek|ereza	gu|tekerez|a
+GPT-4o tokenizer (o200k)	yagize	yag|ize	y|a|giz|e
+GPT-4o tokenizer (o200k)	twagiye	tw|agiye	tw|a|gi|ye
+GPT-4o tokenizer (o200k)	ntitwagiye	nt|it|w|agiye	nti|tw|a|gi|ye
+GPT-4o tokenizer (o200k)	sinumva	sin|umva	si|n|umv|a
+GPT-4o tokenizer (o200k)	turakora	tur|ak|ora	tu|ra|kor|a
+GPT-4o tokenizer (o200k)	barabikoze	bar|ab|iko|ze	ba|ra|bi|koz|e
+GPT-4o tokenizer (o200k)	twarahamubonye	tw|arah|am|ubon|ye	tw|ara|ha|mu|bon|ye
+GPT-4o tokenizer (o200k)	biradutangaza	bir|ad|ut|angaza	bi|ra|du|tangaz|a
+GPT-4o tokenizer (o200k)	barakoresha	bar|ak|oresha	ba|ra|kor|esh|a
+GPT-4o tokenizer (o200k)	gukoreshwa	g|uko|resh|wa	gu|kor|esh|w|a
+GPT-4o tokenizer (o200k)	gukorera	guk|orera	gu|kor|er|a
+GPT-4o tokenizer (o200k)	bakorana	bak|orana	ba|kor|an|a
+GPT-4o tokenizer (o200k)	kubwira	kub|wira	ku|bwir|a
+GPT-4o tokenizer (o200k)	nkubwire	nk|ub|wire	n|ku|bwir|e
+GPT-4o tokenizer (o200k)	ntimucikwe	nt|im|uc|ik|we	nti|mu|cik|w|e
+GPT-4o tokenizer (o200k)	mudufashe	mud|uf|ashe	mu|du|fash|e
+GPT-4o tokenizer (o200k)	ndabona	nd|abona	n|da|bon|a
+GPT-4o tokenizer (o200k)	wasanga	was|anga	w|a|sang|a
+GPT-4o tokenizer (o200k)	umbwire	umb|wire	u|m|bwir|e
+GPT-4o tokenizer (o200k)	uravuze	ur|av|uze	u|ra|vuz|e
+GPT-4o tokenizer (o200k)	ndakurahiye	nd|akur|ahi|ye	n|da|ku|rahiy|e
+GPT-4o tokenizer (o200k)	dutegereze	dut|eg|ere|ze	du|tegerez|e
+GPT-4o tokenizer (o200k)	tuzatsinda	tu|z|ats|inda	tu|za|tsind|a
+GPT-4o tokenizer (o200k)	ntucikwe	nt|uc|ik|we	nt|u|cik|w|e
+GPT-4o tokenizer (o200k)	kugaragara	k|ugar|agara	ku|garagar|a
+GPT-4o tokenizer (o200k)	byagaragaye	by|agar|ag|aye	by|a|garagay|e
+GPT-4o tokenizer (o200k)	bitandukanye	bit|andukanye	bi|tanduk|an|ye
+GPT-4o tokenizer (o200k)	yatsinze	y|ats|in|ze	y|a|tsinz|e
+GPT-4o tokenizer (o200k)	sindohoka	sind|oh|oka	si|n|dohok|a
+GPT-4o tokenizer (o200k)	mbifurije	mb|if|ur|ije	m|bi|furij|e
+GPT-4o tokenizer (o200k)	ndakwinginze	nd|ak|wing|in|ze	n|da|kw|inginz|e
+GPT-4o tokenizer (o200k)	yashinzwe	yash|inzwe	y|a|shinz|w|e
+GPT-4o tokenizer (o200k)	bazakomeza	baz|ak|omeza	ba|za|komez|a
+GPT-4o tokenizer (o200k)	wacu	w|acu	w|acu
+GPT-4o tokenizer (o200k)	byanjye	by|anj|ye	by|anjye
+GPT-4o tokenizer (o200k)	zanyu	z|anyu	z|anyu
+GPT-4o tokenizer (o200k)	byiza	by|iza	by|iza
+GPT-4o tokenizer (o200k)	mwiza	mw|iza	mw|iza
+GPT-4o tokenizer (o200k)	kinini	kin|ini	ki|nini
+GPT-4o tokenizer (o200k)	babiri	bab|iri	ba|biri
+GPT-4o tokenizer (o200k)	bitatu	bit|atu	bi|tatu
+GPT-4o tokenizer (o200k)	mwese	mw|ese	mw|ese
+GPT-4o tokenizer (o200k)	gupostinga	g|up|ost|inga	gu|posting|a
+GPT-4o tokenizer (o200k)	kubafollowinga	kub|af|ollow|inga	ku|ba|following|a
+GPT-4o tokenizer (o200k)	wagufollowinga	wag|uf|ollow|inga	w|a|gu|following|a
+GPT-4o tokenizer (o200k)	batamfollowinga	bat|am|follow|inga	ba|ta|m|following|a
+GPT-4o tokenizer (o200k)	yaramubookinze	y|aram|ub|ook|in|ze	y|ara|mu|bookinz|e
+GPT-4o tokenizer (o200k)	baraziprintinga	bar|az|ipr|int|inga	ba|ra|zi|printing|a
+GPT-4o tokenizer (o200k)	barazidowniloadinga	bar|az|id|own|il|oad|inga	ba|ra|zi|downiloading|a
+GPT-4o tokenizer (o200k)	kumarkinga	kum|ark|inga	ku|marking|a
+GPT-4o tokenizer (o200k)	gutappinga	gut|apping|a	gu|tapping|a
+GPT-4o tokenizer (o200k)	bascamminga	bas|c|amm|inga	ba|scamming|a
+GPT-4o tokenizer (o200k)	urankotinze	ur|ank|otin|ze	u|ra|n|kotinz|e
+GPT-4o tokenizer (o200k)	wasafarinze	was|af|arin|ze	w|a|safarinz|e
+GPT-4o tokenizer (o200k)	turikumwe	tur|ikum|we	tu|ri|kumwe
+GPT-4o tokenizer (o200k)	uziko	uz|iko	u|zi|ko
+GPT-4o tokenizer (o200k)	ntakuntu	nt|ak|untu	nta|ku|ntu
+GPT-4o tokenizer (o200k)	ubuse	ub|use	ubu|se
+GPT-4o tokenizer (o200k)	nange	n|ange	na|nge
+GPT-4o tokenizer (o200k)	ngewe	nge|we	nge|we
+GPT-4o tokenizer (o200k)	kdi	k|di	kdi
+GPT-4o tokenizer (o200k)	kbs	k|bs	kbs
+GPT-4o tokenizer (o200k)	bro	bro	bro
+KinSeg (ours: DeepKIN-guided)	umuntu	u|mu|ntu	u|mu|ntu
+KinSeg (ours: DeepKIN-guided)	abantu	a|ba|ntu	a|ba|ntu
+KinSeg (ours: DeepKIN-guided)	umwana	umwana	u|mw|ana
+KinSeg (ours: DeepKIN-guided)	abana	a|ba|na	a|b|ana
+KinSeg (ours: DeepKIN-guided)	igihugu	igihugu	i|gi|hugu
+KinSeg (ours: DeepKIN-guided)	ibihugu	i|bi|hugu	i|bi|hugu
+KinSeg (ours: DeepKIN-guided)	inka	i|n|ka	i|n|ka
+KinSeg (ours: DeepKIN-guided)	imbwa	imbwa	i|m|bwa
+KinSeg (ours: DeepKIN-guided)	amazi	a|ma|zi	a|ma|zi
+KinSeg (ours: DeepKIN-guided)	ijambo	i|jambo	i|jambo
+KinSeg (ours: DeepKIN-guided)	amagambo	a|magambo	a|ma|gambo
+KinSeg (ours: DeepKIN-guided)	urugendo	urugendo	u|ru|gendo
+KinSeg (ours: DeepKIN-guided)	akazi	a|kazi	a|ka|zi
+KinSeg (ours: DeepKIN-guided)	ubuzima	u|bu|zima	u|bu|zima
+KinSeg (ours: DeepKIN-guided)	ukuboko	u|ku|boko	u|ku|boko
+KinSeg (ours: DeepKIN-guided)	ahantu	ahantu	a|ha|ntu
+KinSeg (ours: DeepKIN-guided)	imisozi	i|mi|sozi	i|mi|sozi
+KinSeg (ours: DeepKIN-guided)	icyumba	i|cy|umba	i|cy|umba
+KinSeg (ours: DeepKIN-guided)	ibyumba	i|by|umba	i|by|umba
+KinSeg (ours: DeepKIN-guided)	abanyeshuri	a|banyeshuri	a|ba|nyeshuri
+KinSeg (ours: DeepKIN-guided)	amafaranga	a|ma|faranga	a|ma|faranga
+KinSeg (ours: DeepKIN-guided)	uburenganzira	uburenganzira	u|bu|renganzira
+KinSeg (ours: DeepKIN-guided)	urubyiruko	urubyiruko	u|ru|byiruko
+KinSeg (ours: DeepKIN-guided)	impamyabumenyi	impamyabumenyi	i|m|pamyabumenyi
+KinSeg (ours: DeepKIN-guided)	ubushakashatsi	ubushakashatsi	u|bu|shakashatsi
+KinSeg (ours: DeepKIN-guided)	ibitekerezo	i|bi|tekerezo	i|bi|tekerezo
+KinSeg (ours: DeepKIN-guided)	abanyarwanda	abanyarwanda	a|ba|nyarwanda
+KinSeg (ours: DeepKIN-guided)	utuntu	u|tu|ntu	u|tu|ntu
+KinSeg (ours: DeepKIN-guided)	abanyamakuru	a|ba|nyamakuru	a|ba|nyamakuru
+KinSeg (ours: DeepKIN-guided)	murakoze	mu|ra|koz|e	mu|ra|koz|e
+KinSeg (ours: DeepKIN-guided)	mwaramutse	mw|a|ramuts|e	mw|a|ramuts|e
+KinSeg (ours: DeepKIN-guided)	ndagukunda	n|da|gu|kund|a	n|da|gu|kund|a
+KinSeg (ours: DeepKIN-guided)	ndabakunda	n|da|bakund|a	n|da|ba|kund|a
+KinSeg (ours: DeepKIN-guided)	kwiga	kw|ig|a	kw|ig|a
+KinSeg (ours: DeepKIN-guided)	gukora	gu|kor|a	gu|kor|a
+KinSeg (ours: DeepKIN-guided)	kuvuga	ku|vug|a	ku|vug|a
+KinSeg (ours: DeepKIN-guided)	gutekereza	gu|tek|er|ez|a	gu|tekerez|a
+KinSeg (ours: DeepKIN-guided)	yagize	ya|giz|e	y|a|giz|e
+KinSeg (ours: DeepKIN-guided)	twagiye	tw|agi|ye	tw|a|gi|ye
+KinSeg (ours: DeepKIN-guided)	ntitwagiye	nti|tw|agi|ye	nti|tw|a|gi|ye
+KinSeg (ours: DeepKIN-guided)	sinumva	si|n|umv|a	si|n|umv|a
+KinSeg (ours: DeepKIN-guided)	turakora	tu|ra|kor|a	tu|ra|kor|a
+KinSeg (ours: DeepKIN-guided)	barabikoze	ba|ra|bi|koz|e	ba|ra|bi|koz|e
+KinSeg (ours: DeepKIN-guided)	twarahamubonye	tw|ara|ha|mu|bon|ye	tw|ara|ha|mu|bon|ye
+KinSeg (ours: DeepKIN-guided)	biradutangaza	bi|ra|du|tangaz|a	bi|ra|du|tangaz|a
+KinSeg (ours: DeepKIN-guided)	barakoresha	ba|ra|kor|esh|a	ba|ra|kor|esh|a
+KinSeg (ours: DeepKIN-guided)	gukoreshwa	gu|kor|esh|w|a	gu|kor|esh|w|a
+KinSeg (ours: DeepKIN-guided)	gukorera	gu|kor|er|a	gu|kor|er|a
+KinSeg (ours: DeepKIN-guided)	bakorana	ba|kor|an|a	ba|kor|an|a
+KinSeg (ours: DeepKIN-guided)	kubwira	kubw|ir|a	ku|bwir|a
+KinSeg (ours: DeepKIN-guided)	nkubwire	n|kubw|ir|e	n|ku|bwir|e
+KinSeg (ours: DeepKIN-guided)	ntimucikwe	nti|mu|cik|w|e	nti|mu|cik|w|e
+KinSeg (ours: DeepKIN-guided)	mudufashe	mu|du|fash|e	mu|du|fash|e
+KinSeg (ours: DeepKIN-guided)	ndabona	n|da|bon|a	n|da|bon|a
+KinSeg (ours: DeepKIN-guided)	wasanga	w|a|sang|a	w|a|sang|a
+KinSeg (ours: DeepKIN-guided)	umbwire	umbwire	u|m|bwir|e
+KinSeg (ours: DeepKIN-guided)	uravuze	u|ra|vuz|e	u|ra|vuz|e
+KinSeg (ours: DeepKIN-guided)	ndakurahiye	n|da|ku|rahi|ye	n|da|ku|rahiy|e
+KinSeg (ours: DeepKIN-guided)	dutegereze	du|teg|er|ez|e	du|tegerez|e
+KinSeg (ours: DeepKIN-guided)	tuzatsinda	tu|za|tsind|a	tu|za|tsind|a
+KinSeg (ours: DeepKIN-guided)	ntucikwe	nt|u|cik|w|e	nt|u|cik|w|e
+KinSeg (ours: DeepKIN-guided)	kugaragara	ku|garagar|a	ku|garagar|a
+KinSeg (ours: DeepKIN-guided)	byagaragaye	by|agaraga|ye	by|a|garagay|e
+KinSeg (ours: DeepKIN-guided)	bitandukanye	bi|tandukany|e	bi|tanduk|an|ye
+KinSeg (ours: DeepKIN-guided)	yatsinze	y|atsinz|e	y|a|tsinz|e
+KinSeg (ours: DeepKIN-guided)	sindohoka	si|n|doh|ok|a	si|n|dohok|a
+KinSeg (ours: DeepKIN-guided)	mbifurije	m|bi|furij|e	m|bi|furij|e
+KinSeg (ours: DeepKIN-guided)	ndakwinginze	n|da|kw|i|nginz|e	n|da|kw|inginz|e
+KinSeg (ours: DeepKIN-guided)	yashinzwe	y|ashinz|w|e	y|a|shinz|w|e
+KinSeg (ours: DeepKIN-guided)	bazakomeza	ba|za|kom|ez|a	ba|za|komez|a
+KinSeg (ours: DeepKIN-guided)	wacu	w|acu	w|acu
+KinSeg (ours: DeepKIN-guided)	byanjye	byanjye	by|anjye
+KinSeg (ours: DeepKIN-guided)	zanyu	z|anyu	z|anyu
+KinSeg (ours: DeepKIN-guided)	byiza	by|iza	by|iza
+KinSeg (ours: DeepKIN-guided)	mwiza	mw|iza	mw|iza
+KinSeg (ours: DeepKIN-guided)	kinini	ki|nini	ki|nini
+KinSeg (ours: DeepKIN-guided)	babiri	ba|biri	ba|biri
+KinSeg (ours: DeepKIN-guided)	bitatu	bi|tatu	bi|tatu
+KinSeg (ours: DeepKIN-guided)	mwese	mw|ese	mw|ese
+KinSeg (ours: DeepKIN-guided)	gupostinga	gu|posting|a	gu|posting|a
+KinSeg (ours: DeepKIN-guided)	kubafollowinga	ku|ba|following|a	ku|ba|following|a
+KinSeg (ours: DeepKIN-guided)	wagufollowinga	w|a|gu|following|a	w|a|gu|following|a
+KinSeg (ours: DeepKIN-guided)	batamfollowinga	ba|ta|m|following|a	ba|ta|m|following|a
+KinSeg (ours: DeepKIN-guided)	yaramubookinze	y|ara|mu|bookinz|e	y|ara|mu|bookinz|e
+KinSeg (ours: DeepKIN-guided)	baraziprintinga	ba|ra|zi|printing|a	ba|ra|zi|printing|a
+KinSeg (ours: DeepKIN-guided)	barazidowniloadinga	ba|ra|zi|downiloading|a	ba|ra|zi|downiloading|a
+KinSeg (ours: DeepKIN-guided)	kumarkinga	ku|marking|a	ku|marking|a
+KinSeg (ours: DeepKIN-guided)	gutappinga	gu|tapping|a	gu|tapping|a
+KinSeg (ours: DeepKIN-guided)	bascamminga	ba|scamming|a	ba|scamming|a
+KinSeg (ours: DeepKIN-guided)	urankotinze	u|ra|nkotinz|e	u|ra|n|kotinz|e
+KinSeg (ours: DeepKIN-guided)	wasafarinze	w|a|safarinz|e	w|a|safarinz|e
+KinSeg (ours: DeepKIN-guided)	turikumwe	tu|ri|kum|w|e	tu|ri|kumwe
+KinSeg (ours: DeepKIN-guided)	uziko	u|ziko	u|zi|ko
+KinSeg (ours: DeepKIN-guided)	ntakuntu	n|ta|ku|ntu	nta|ku|ntu
+KinSeg (ours: DeepKIN-guided)	ubuse	ubus|e	ubu|se
+KinSeg (ours: DeepKIN-guided)	nange	n|ang|e	na|nge
+KinSeg (ours: DeepKIN-guided)	ngewe	ngew|e	nge|we
+KinSeg (ours: DeepKIN-guided)	kdi	kdi	kdi
+KinSeg (ours: DeepKIN-guided)	kbs	kbs	kbs
+KinSeg (ours: DeepKIN-guided)	bro	bro	bro
