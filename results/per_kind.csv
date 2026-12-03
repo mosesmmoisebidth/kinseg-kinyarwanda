@@ -1,11 +1,11 @@
 model,kind,words,exact,exact_pct,boundary_F1
-KinSeg,Verbs,41,24,58.5,89.1
-KinSeg,Nouns,29,15,51.7,72.5
-KinSeg,"Other (possessive, adjective, numeral)",9,8,88.9,94.1
-KinSeg,Slang / code-switch,21,14,66.7,87.5
-KinSeg,All 100 words,100,61,61.0,85.7
-KinSeg-Neural,Verbs,41,24,58.5,88.5
-KinSeg-Neural,Nouns,29,25,86.2,94.5
-KinSeg-Neural,"Other (possessive, adjective, numeral)",9,7,77.8,88.9
-KinSeg-Neural,Slang / code-switch,21,15,71.4,86.3
-KinSeg-Neural,All 100 words,100,71,71.0,89.5
+KinSeg,Verbs,41,24,58.5,88.5
+KinSeg,Nouns,29,25,86.2,94.5
+KinSeg,"Other (possessive, adjective, numeral)",9,7,77.8,88.9
+KinSeg,Slang / code-switch,21,15,71.4,86.3
+KinSeg,All 100 words,100,71,71.0,89.5
+KinSeg-Rules,Verbs,41,24,58.5,89.1
+KinSeg-Rules,Nouns,29,15,51.7,72.5
+KinSeg-Rules,"Other (possessive, adjective, numeral)",9,8,88.9,94.1
+KinSeg-Rules,Slang / code-switch,21,14,66.7,87.5
+KinSeg-Rules,All 100 words,100,61,61.0,85.7

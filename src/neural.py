@@ -1,12 +1,12 @@
-"""KinSeg-Neural: a character-level BiLSTM that splits Kinyarwanda words into morphemes.
+"""The KinSeg network: a character-level BiLSTM that splits Kinyarwanda words into morphemes.
 
 For every character it predicts (1) does a new piece start here? and (2) the role of the piece
-(prefix / root / suffix / English part / whole word). Trained by distillation from the KinSeg engine
-(src/train_neural.py). Weights: models/kinseg_neural.bin (PyTorch state_dict + config) and
-models/kinseg_neural.npz (same weights for NumPy-only inference, used by the web demo).
+(prefix / root / suffix / English part / whole word). Trained by distillation from KinSeg-Rules
+(src/train_neural.py). Weights: models/kinseg.bin (PyTorch state_dict + config) and
+models/kinseg.npz (same weights for NumPy-only inference, used by the web demo).
 
     from neural import KinSegNeural
-    m = KinSegNeural.from_pretrained("models/kinseg_neural.bin")
+    m = KinSegNeural.from_pretrained("models/kinseg.bin")
     m.segment("twarahamubonye")   # ['tw', 'ara', 'ha', 'mu', 'bon', 'ye']
 """
 import json
@@ -124,6 +124,6 @@ class KinSegNeural:
 if __name__ == "__main__":
     import sys
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    m = KinSegNeural.from_pretrained(os.path.join(root, "models", "kinseg_neural.bin"))
+    m = KinSegNeural.from_pretrained(os.path.join(root, "models", "kinseg.bin"))
     for w in (sys.argv[1:] or ["twarahamubonye", "gupostinga", "abanyeshuri"]):
         print(w, "->", "|".join(m.segment(w)))

@@ -20,9 +20,12 @@ def copy(src, dst):
 def main():
     copy(os.path.join(ROOT, "src", "kinseg_engine.py"), os.path.join(LIB, "src", "kinseg_engine.py"))
     copy(os.path.join(ROOT, "src", "neural.py"), os.path.join(LIB, "src", "neural.py"))
+    copy(os.path.join(ROOT, "src", "kinseg.py"), os.path.join(LIB, "src", "kinseg.py"))
     copy(os.path.join(ROOT, "models", "kinseg_engine.json"), os.path.join(LIB, "models", "kinseg_engine.json"))
-    if os.path.exists(os.path.join(ROOT, "models", "kinseg_neural.npz")):
-        copy(os.path.join(ROOT, "models", "kinseg_neural.npz"), os.path.join(LIB, "models", "kinseg_neural.npz"))
+    copy(os.path.join(ROOT, "models", "kinseg.npz"), os.path.join(LIB, "models", "kinseg.npz"))
+    stale = os.path.join(LIB, "models", "kinseg_neural.npz")
+    if os.path.exists(stale):
+        os.remove(stale)
     copy(os.path.join(ROOT, "third_party", "deepkin", "language_data.py"),
          os.path.join(LIB, "third_party", "deepkin", "language_data.py"))
     copy(os.path.join(ROOT, "third_party", "deepkin", "LICENSE"), os.path.join(LIB, "third_party", "deepkin", "LICENSE"))
@@ -49,14 +52,14 @@ def main():
     for r in per_word:
         gold.append({"word": r["word"], "kind": r["kind"], "subkind": r["subkind"], "gold": r["gold"],
                      "kinseg": r.get("KinSeg", ""), "kinseg_ok": r.get("KinSeg_correct") == "1",
-                     "neural": r.get("KinSeg-Neural", ""), "neural_ok": r.get("KinSeg-Neural_correct") == "1",
+                     "rules": r.get("KinSeg-Rules", ""), "rules_ok": r.get("KinSeg-Rules_correct") == "1",
                      "gpt4o": gpt.get(r["word"], ""), "gpt4o_ok": gpt.get(r["word"], "") == r["gold"]})
     kinds = []
     for key, label in (("verb", "Verbs"), ("noun", "Nouns"), ("other", "Possessives, adjectives, numerals"),
                        ("slang", "Slang and code-switching")):
         rows = [g for g in gold if g["kind"] == key]
         kinds.append({"kind": key, "label": label, "words": len(rows),
-                      "kinseg": sum(g["kinseg_ok"] for g in rows), "neural": sum(g["neural_ok"] for g in rows),
+                      "kinseg": sum(g["kinseg_ok"] for g in rows), "rules": sum(g["rules_ok"] for g in rows),
                       "gpt4o": sum(g["gpt4o_ok"] for g in rows)})
     os.makedirs(os.path.join(WEB, "assets"), exist_ok=True)
     with open(os.path.join(WEB, "assets", "results.json"), "w", encoding="utf-8") as f:

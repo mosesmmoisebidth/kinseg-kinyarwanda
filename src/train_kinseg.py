@@ -1,4 +1,4 @@
-"""Train the KinSeg engine's cost model (hard EM over corpus word types) and detect tweet word-joins.
+"""Train KinSeg-Rules (the rule engine's cost model) (hard EM over corpus word types) and detect tweet word-joins.
 No gold labels are used. Prints a few NON-gold sanity words at the end."""
 import glob
 import os

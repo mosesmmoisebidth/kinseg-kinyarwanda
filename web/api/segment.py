@@ -1,5 +1,5 @@
 """Vercel serverless function: GET /api/segment?text=...  or POST {"text": "..."}.
-Returns, for every word, the KinSeg engine split, the KinSeg-Neural split and the GPT-4o tokenizer split."""
+Returns, for every word, the KinSeg split (neural net, with labels), the KinSeg-Rules split and the GPT-4o split."""
 import hashlib
 import json
 import os
@@ -17,25 +17,27 @@ ROLE_INFO = {
     "AUG": ("prefix", "augment (initial vowel)"), "CL": ("prefix", "noun class prefix"),
     "SP": ("prefix", "subject marker"), "NEG": ("prefix", "negation"), "NEG2": ("prefix", "negation"),
     "TAM": ("prefix", "tense / aspect"), "TAM2": ("prefix", "aspect"), "OM": ("prefix", "object marker"),
-    "REFL": ("prefix", "reflexive"), "ROOT": ("root", "verb root"), "STEM": ("root", "noun stem"),
+    "REFL": ("prefix", "reflexive"), "ROOT": ("root", "root, the core meaning"), "STEM": ("root", "noun stem"),
     "EXT": ("suffix", "verb extension"), "PASS": ("suffix", "passive"), "FV": ("suffix", "final vowel"),
     "POST": ("suffix", "locative clitic"), "FOREIGN": ("foreign", "English / loan part, kept whole"),
     "WORD": ("word", "whole word, no affixes"),
+    "PREFIX": ("prefix", "prefix"), "SUFFIX": ("suffix", "ending"),
 }
 SHORT = {"AUG": "augment", "CL": "class", "SP": "subject", "NEG": "negation", "NEG2": "negation", "TAM": "tense",
          "TAM2": "aspect", "OM": "object", "REFL": "reflexive", "ROOT": "root", "STEM": "stem", "EXT": "extension",
-         "PASS": "passive", "FV": "final vowel", "POST": "locative", "FOREIGN": "English", "WORD": "word"}
-NEURAL_ROLE = {"PREFIX": "prefix", "ROOT": "root", "SUFFIX": "suffix", "FOREIGN": "foreign", "WORD": "word"}
+         "PASS": "passive", "FV": "final vowel", "POST": "locative", "FOREIGN": "English", "WORD": "word",
+         "PREFIX": "prefix", "SUFFIX": "ending"}
 _state = {}
 
 
 def models():
     if not _state:
-        from kinseg_engine import KinSeg
+        from kinseg_engine import KinSeg as KinSegRules
+        from kinseg import KinSeg
         from neural import KinSegNeural
-        _state["engine"] = KinSeg.load(os.path.join(LIB, "models", "kinseg_engine.json"))
-        npz = os.path.join(LIB, "models", "kinseg_neural.npz")
-        _state["neural"] = KinSegNeural.from_pretrained(npz) if os.path.exists(npz) else None
+        _state["engine"] = KinSegRules.load(os.path.join(LIB, "models", "kinseg_engine.json"))
+        _state["kinseg"] = KinSeg(KinSegNeural.from_pretrained(os.path.join(LIB, "models", "kinseg.npz")),
+                                  _state["engine"])
         try:
             url = "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken"
             cache = "/tmp/tiktoken-cache" if os.path.isdir("/tmp") else os.path.join(LIB, ".tiktoken-cache")
@@ -79,18 +81,14 @@ def run(text):
             words.append({"word": tok, "punct": True})
             continue
         w = tok.lower()
-        eng = [(p, t) for p, t in st["engine"].analyze(w) if t != "JOIN"]
-        # an English verb inside slang (posting, bookinz) is the root; show it as the English part
-        eng = [(p, "FOREIGN" if t == "ROOT" and len(p) >= 6 and p.endswith(("ing", "inz"))
-                and st["engine"].is_english(p) else t) for p, t in eng]
-        eng = list(zip(recase([p for p, _ in eng], tok), [t for _, t in eng]))
-        nn = st["neural"].analyze(w) if st["neural"] else []
-        nn = list(zip(recase([p for p, _ in nn], tok), [r for _, r in nn]))
+        ks = st["kinseg"].analyze(w)
+        ks = list(zip(recase([p for p, _ in ks], tok), [t for _, t in ks]))
+        rules = [p for p, t in st["engine"].analyze(w) if t != "JOIN"]
         words.append({
             "word": tok,
-            "engine": [{"piece": p, "role": ROLE_INFO.get(t, ("word", t))[0], "label": ROLE_INFO.get(t, ("word", t))[1], "short": SHORT.get(t, "")}
-                       for p, t in eng],
-            "neural": [{"piece": p, "role": NEURAL_ROLE.get(r, "word")} for p, r in nn],
+            "kinseg": [{"piece": p, "role": ROLE_INFO.get(t, ("word", t))[0], "label": ROLE_INFO.get(t, ("word", t))[1],
+                        "short": SHORT.get(t, "")} for p, t in ks],
+            "rules": recase(rules, tok),
             "gpt4o": recase(gpt_pieces(st["gpt"], w), tok),
         })
     return {"text": text, "words": words}

@@ -1,6 +1,7 @@
-"""Segment Kinyarwanda text with KinSeg.
+"""Segment Kinyarwanda text with KinSeg (the neural net in models/kinseg.bin).
 Usage: python src/segment.py "Twarahamubonye ariko ntibyoroshye kumufollowinga"
-       python src/segment.py --tags "..."   (show the morpheme role of every piece)
+       python src/segment.py --tags "..."    (show the morpheme role of every piece)
+       python src/segment.py --rules "..."   (use KinSeg-Rules, the rule engine, instead)
 """
 import os
 import re
@@ -8,15 +9,19 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from kinseg_engine import KinSeg  # noqa: E402
-
 _model = None
+USE_RULES = False
 
 
 def model():
     global _model
     if _model is None:
-        _model = KinSeg.load(os.path.join(ROOT, "models", "kinseg_engine.json"))
+        if USE_RULES:
+            from kinseg_engine import KinSeg as KinSegRules
+            _model = KinSegRules.load(os.path.join(ROOT, "models", "kinseg_engine.json"))
+        else:
+            from kinseg import KinSeg
+            _model = KinSeg.load()
     return _model
 
 
@@ -34,6 +39,7 @@ def segment_text(text, tags=False):
 if __name__ == "__main__":
     args = sys.argv[1:]
     show = "--tags" in args
-    args = [a for a in args if a != "--tags"]
+    USE_RULES = "--rules" in args
+    args = [a for a in args if a not in ("--tags", "--rules")]
     text = " ".join(args) if args else sys.stdin.read()
     print(segment_text(text, tags=show))

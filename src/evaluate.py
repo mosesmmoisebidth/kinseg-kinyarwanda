@@ -67,12 +67,9 @@ def load_systems():
         print("tiktoken unavailable:", e)
     from kinseg_engine import KinSeg
     ks = KinSeg.load(os.path.join(ROOT, "models", "kinseg_engine.json"))
-    systems["KinSeg (ours: DeepKIN-guided)"] = ks.segment
-    neural_path = os.path.join(ROOT, "models", "kinseg_neural.bin")
-    if os.path.exists(neural_path):
-        from neural import KinSegNeural
-        nm = KinSegNeural.from_pretrained(neural_path)
-        systems["KinSeg-Neural (ours: BiLSTM .bin)"] = nm.segment
+    systems["KinSeg-Rules (ours: rule engine, teacher)"] = ks.segment
+    from kinseg import KinSeg as KinSegNet
+    systems["KinSeg (ours: neural net)"] = KinSegNet.load(with_rules=False).segment
     return systems
 
 

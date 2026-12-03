@@ -1,4 +1,4 @@
-"""KinSeg engine: morphology-guided Kinyarwanda segmenter built on DeepKIN's morphology tables.
+"""KinSeg-Rules: the rule engine (teacher) built on DeepKIN's morphology tables; KinSeg (src/kinseg.py) is trained from it.
 
 What comes from DeepKIN (third_party/deepkin/language_data.py, copied from DeepKIN, MIT):
   the morpheme inventory of every slot (verb: negation, subject, tense, object markers, reflexive,

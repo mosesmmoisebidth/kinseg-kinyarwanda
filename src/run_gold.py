@@ -1,8 +1,8 @@
 """Run a model on the 100 gold words and show, word by word, whether it is right.
 
 Usage:
-  python src/run_gold.py                 # KinSeg engine
-  python src/run_gold.py --model neural  # KinSeg-Neural (models/kinseg_neural.bin)
+  python src/run_gold.py                 # KinSeg (the neural net, models/kinseg.bin)
+  python src/run_gold.py --model rules   # KinSeg-Rules (the rule engine it was trained from)
   python src/run_gold.py --model both
 Writes results/gold100_per_word.tsv and results/per_kind.csv.
 """
@@ -33,13 +33,14 @@ def load_gold(path):
 
 
 def load_models(which):
+    which = {"neural": "kinseg", "engine": "rules"}.get(which, which)
     models = {}
-    if which in ("engine", "both"):
-        from kinseg_engine import KinSeg
-        models["KinSeg"] = KinSeg.load(os.path.join(ROOT, "models", "kinseg_engine.json")).segment
-    if which in ("neural", "both"):
-        from neural import KinSegNeural
-        models["KinSeg-Neural"] = KinSegNeural.from_pretrained(os.path.join(ROOT, "models", "kinseg_neural.bin")).segment
+    if which in ("kinseg", "both"):
+        from kinseg import KinSeg
+        models["KinSeg"] = KinSeg.load(with_rules=False).segment
+    if which in ("rules", "both"):
+        from kinseg_engine import KinSeg as KinSegRules
+        models["KinSeg-Rules"] = KinSegRules.load(os.path.join(ROOT, "models", "kinseg_engine.json")).segment
     return models
 
 
@@ -51,7 +52,7 @@ def kind_of(g):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="engine", choices=["engine", "neural", "both"])
+    ap.add_argument("--model", default="kinseg", choices=["kinseg", "rules", "both", "neural", "engine"])
     ap.add_argument("--gold", default=os.path.join(ROOT, "gold", "gold100_DRAFT.tsv"))
     args = ap.parse_args()
     gold = load_gold(args.gold)

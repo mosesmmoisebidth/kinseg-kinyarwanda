@@ -112,15 +112,16 @@ def terminal_shots():
     log_path = os.path.join(ROOT, "logs", "neural.log")
     log = [ln for ln in open(log_path, encoding="utf-8").read().splitlines()
            if "batch" not in ln] if os.path.exists(log_path) else ["(run: python src/train_neural.py > logs/neural.log)"]
-    terminal("15_neural_net_training_log.png", "Training the neural net (CPU, about 6 minutes)",
+    terminal("15_kinseg_training_log.png", "Training KinSeg, the neural net (CPU, about 6 minutes)",
              [("python src/train_neural.py", chr(10).join(log))])
-    code = ("import sys; sys.path.insert(0, 'src'); from neural import KinSegNeural; "
-            "m = KinSegNeural.from_pretrained('models/kinseg_neural.bin'); "
+    code = ("import sys; sys.path.insert(0, 'src'); from kinseg import KinSeg; "
+            "m = KinSeg.load(); "
             "[print(w, '->', '|'.join(m.segment(w))) for w in "
             "['twarahamubonye', 'abanyeshuri', 'barazipostinga', 'ntitwagiye', 'yaramubookinze']]")
-    terminal("16_neural_net_usage.png", "Use the downloadable .bin model",
-             [(">>> from neural import KinSegNeural", ""),
-              (">>> m = KinSegNeural.from_pretrained('models/kinseg_neural.bin')", run(["-c", code]))])
+    terminal("16_kinseg_python_usage.png", "Use KinSeg (models/kinseg.bin) in Python",
+             [(">>> from kinseg import KinSeg", ""),
+              (">>> m = KinSeg.load()        # loads models/kinseg.bin", ""),
+              (">>> for w in words: print(w, '->', '|'.join(m.segment(w)))", run(["-c", code]))])
     with open(os.path.join(ROOT, "results", "benchmark.csv"), encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     lines = [f"{'System':<40}{'F1 all':>8}{'Exact':>8}{'F1 std':>8}{'F1 slang':>10}{'Pieces':>8}", "-" * 82]
@@ -134,8 +135,8 @@ def terminal_shots():
 def chart_per_kind(per_word, preds):
     kinds = [("verb", "Verbs (41)"), ("noun", "Nouns (29)"), ("other", "Possessive,\nadjective,\nnumeral (9)"),
              ("slang", "Slang and\ncode-switch (21)")]
-    series = [("KinSeg engine (ours)", BLUE, lambda r: r["KinSeg_correct"] == "1"),
-              ("KinSeg neural net (ours)", VIOLET, lambda r: r.get("KinSeg-Neural_correct") == "1"),
+    series = [("KinSeg (ours)", BLUE, lambda r: r["KinSeg_correct"] == "1"),
+              ("KinSeg-Rules (ours, teacher)", VIOLET, lambda r: r.get("KinSeg-Rules_correct") == "1"),
               ("XLM-R tokenizer", AQUA, lambda r: preds["XLM-R tokenizer (multilingual)"][r["word"]] == r["gold"]),
               ("GPT-4o tokenizer", ORANGE, lambda r: preds["GPT-4o tokenizer (o200k)"][r["word"]] == r["gold"])]
     fig, ax = plt.subplots(figsize=(13, 6.2), dpi=150)
@@ -197,7 +198,7 @@ def chart_composition(gold):
     plt.close(fig)
 
 
-def grid_all100(per_word, key="KinSeg", name="09_all_100_words_right_or_wrong.png", label="KinSeg engine"):
+def grid_all100(per_word, key="KinSeg", name="09_all_100_words_right_or_wrong.png", label="KinSeg"):
     fig, ax = plt.subplots(figsize=(16, 9.6), dpi=150)
     ax.axis("off")
     ax.set_xlim(0, 5)
@@ -246,7 +247,7 @@ def sound_table(per_word, gold):
 def chart_std_vs_slang(bench):
     rows = sorted(bench, key=lambda r: -float(r["all_F1"]))
     names = [r["system"].replace(" (our corpus)", "").replace(" (multilingual)", "").replace(" (HF)", "")
-             .replace(" (PyPI)", "").replace(" (ours: DeepKIN-guided)", " (ours)").replace(" (ours: BiLSTM .bin)", " (ours)") for r in rows]
+             .replace(" (PyPI)", "").replace(" (ours: rule engine, teacher)", " (ours)").replace(" (ours: neural net)", " (ours)") for r in rows]
     fig, ax = plt.subplots(figsize=(13, 6), dpi=150)
     wbar = 0.38
     for s, (key, col, lab) in enumerate((("standard_F1", BLUE, "Standard Kinyarwanda (79 words)"),
@@ -288,7 +289,7 @@ def main():
     chart_per_kind(per_word, preds)
     chart_composition(gold)
     grid_all100(per_word)
-    grid_all100(per_word, "KinSeg-Neural", "14_neural_net_all_100_words.png", "KinSeg neural net (.bin)")
+    grid_all100(per_word, "KinSeg-Rules", "14_kinseg_rules_all_100_words.png", "KinSeg-Rules (the rule engine)")
     slang_table(per_word, preds)
     sound_table(per_word, gold)
     chart_std_vs_slang(bench)

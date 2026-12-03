@@ -88,7 +88,7 @@ def fig_examples(preds):
     by = {}
     for name, w, p, g in preds:
         by[(name, w)] = (p, g)
-    systems = [("KinSeg (ours: DeepKIN-guided)", "KinSeg (ours)"), ("GPT-4o tokenizer (o200k)", "GPT-4o"),
+    systems = [("KinSeg (ours: neural net)", "KinSeg (ours)"), ("GPT-4o tokenizer (o200k)", "GPT-4o"),
                ("KinyaBERT-large tokenizer (HF)", "KinyaBERT tok."), ("SentencePiece BPE 32k (our corpus)", "BPE 32k")]
     body = []
     for w in words:
@@ -106,7 +106,7 @@ def fig_demo():
     role_of = {"AUG": "prefix", "CL": "prefix", "SP": "prefix", "NEG": "prefix", "NEG2": "prefix", "TAM": "prefix",
                "TAM2": "prefix", "OM": "prefix", "REFL": "prefix", "ROOT": "root", "STEM": "root",
                "EXT": "suffix", "PASS": "suffix", "FV": "suffix", "POST": "suffix", "FOREIGN": "english",
-               "WORD": "word"}
+               "WORD": "word", "PREFIX": "prefix", "SUFFIX": "suffix"}
     fig, ax = plt.subplots(figsize=(13, 1.2 + 1.05 * len(sentences)), dpi=160)
     ax.axis("off")
     ax.set_xlim(0, 13)

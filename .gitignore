@@ -7,4 +7,4 @@ __pycache__/
 *.pdf
 web/lib/
 web/.vercel/
-models/kinseg_neural_ckpt.pt
+models/kinseg_ckpt.pt

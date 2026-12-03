@@ -187,7 +187,7 @@ tr.total td { font-weight: 700; border-bottom: 0; }
 .count { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
 
 /* pipeline */
-ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; border-top: 2px solid var(--ink); }
+ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: s; border-top: 2px solid var(--ink); }
 ol.steps li { counter-increment: s; padding: 18px 22px 0 0; }
 ol.steps li::before { content: counter(s); display: block; font: 400 44px/1 var(--serif); color: var(--muted); margin-bottom: 12px; }
 ol.steps h3 { margin-bottom: 8px; }
@@ -290,8 +290,9 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         <div>
           <h3>Words split exactly right, by kind of word</h3>
           <table id="kinds"></table>
-          <p class="note">The correct splits are a team draft. 49 of the 100 words change sound when the parts join,
-            which is where general tokenizers fail most.</p>
+          <p class="note">KinSeg is our neural net. KinSeg-Rules is the rule engine it learned from. The correct splits
+            are a team draft; 49 of the 100 words change sound when the parts join, which is where general tokenizers
+            fail most.</p>
         </div>
       </div>
     </section>
@@ -304,7 +305,7 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         <label class="check"><input type="checkbox" id="onlyWrong"> Only words KinSeg gets wrong</label>
       </div>
       <table class="gold">
-        <thead><tr><th>Word</th><th>Kind</th><th>Correct split</th><th>KinSeg</th><th id="nnHead">Neural net</th><th>GPT-4o tokenizer</th></tr></thead>
+        <thead><tr><th>Word</th><th>Kind</th><th>Correct split</th><th>KinSeg</th><th id="nnHead">KinSeg-Rules</th><th>GPT-4o tokenizer</th></tr></thead>
         <tbody id="goldBody"></tbody>
       </table>
       <p class="count" id="goldCount"></p>
@@ -312,8 +313,8 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
 
     <section class="block" id="how">
       <h2>How it works</h2>
-      <p class="sub">No word lists of right answers were used for training. The model learns from raw text, guided by
-        the structure of the language.</p>
+      <p class="sub">No right answers were used for training. KinSeg learns from raw text, guided by the structure
+        of the language, and never saw the 100 test words.</p>
       <ol class="steps">
         <li><h3>Read the language</h3><p>4.78 million words of Kinyarwanda: news, Wikipedia, MasakhaPOS, translated
           GLUE and tweets full of slang.</p></li>
@@ -323,9 +324,11 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
           DeepKIN's own analyzer already parsed.</p></li>
         <li><h3>Keep English whole</h3><p>Letters that cannot be Kinyarwanda mark an English part, so
           <span class="ex">barazipostinga</span> becomes <span class="ex">ba|ra|zi|posting|a</span>.</p></li>
+        <li><h3>Train the neural net</h3><p>Steps 2 to 4 form KinSeg-Rules. It splits 117,000 real words, we add 15,000
+          made-up slang words, and a small neural net learns from all of them. That net is KinSeg.</p></li>
       </ol>
       <div class="downloads">
-        <a href="https://github.com/mosesmmoisebidth/kinseg-kinyarwanda/releases/latest"><strong>Download the neural net</strong><span>kinseg_neural.bin, PyTorch, CPU</span></a>
+        <a href="https://github.com/mosesmmoisebidth/kinseg-kinyarwanda/releases/latest"><strong>Download KinSeg</strong><span>kinseg.bin, 2.4 MB, runs on CPU</span></a>
         <a href="https://colab.research.google.com/github/mosesmmoisebidth/kinseg-kinyarwanda/blob/main/KinSeg_Colab.ipynb"><strong>Run everything in Colab</strong><span>Rebuild, benchmark, download results</span></a>
         <a href="https://github.com/mosesmmoisebidth/kinseg-kinyarwanda"><strong>Read the code</strong><span>GitHub, MIT parts of DeepKIN included</span></a>
       </div>
@@ -372,14 +375,14 @@ function renderWords(words) {
   for (const w of words) {
     if (w.punct) { out.append(el("span", { class: "punct", text: w.word })); continue; }
     const pieces = el("div", { class: "pieces" });
-    for (const p of w.engine) {
+    for (const p of w.kinseg) {
       pieces.append(el("span", { class: "p " + p.role, title: p.label },
         el("b", { text: p.piece }), el("small", { text: p.short || p.role })));
     }
     const alt = el("dl", { class: "alt" });
-    if (w.neural && w.neural.length) alt.append(el("dt", { text: "Neural net" }), el("dd", {}, joined(w.neural.map(p => p.piece))));
+    if (w.rules && w.rules.length) alt.append(el("dt", { text: "KinSeg-Rules" }), el("dd", {}, joined(w.rules)));
     if (w.gpt4o && w.gpt4o.length) alt.append(el("dt", { text: "GPT-4o" }), el("dd", {}, joined(w.gpt4o)));
-    out.append(el("div", { class: "w", "aria-label": w.word + " split as " + w.engine.map(p => p.piece).join(" ") }, pieces, alt));
+    out.append(el("div", { class: "w", "aria-label": w.word + " split as " + w.kinseg.map(p => p.piece).join(" ") }, pieces, alt));
   }
   $("#legend").hidden = false;
   if (reduce) out.classList.add("split");
@@ -398,7 +401,7 @@ async function split(text) {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || ("The model answered with status " + r.status + ". Try again in a few seconds."));
     const n = j.words.filter(w => !w.punct);
-    const parts = n.reduce((a, w) => a + w.engine.length, 0);
+    const parts = n.reduce((a, w) => a + w.kinseg.length, 0);
     const gpt = n.reduce((a, w) => a + (w.gpt4o ? w.gpt4o.length : 0), 0);
     renderWords(j.words);
     msg.textContent = `${n.length} ${n.length === 1 ? "word" : "words"}, ${parts} parts.` + (gpt ? ` GPT-4o's tokenizer cuts the same text into ${gpt} pieces.` : "");
@@ -413,12 +416,12 @@ async function split(text) {
 
 function renderScores(d) {
   const bars = $("#bars");
-  const short = (s) => s.replace(" (ours: DeepKIN-guided)", " (ours)").replace(" (ours: BiLSTM .bin)", " (ours)")
+  const short = (s) => s.replace(" (ours: neural net)", " (ours)").replace(" (ours: rule engine, teacher)", " (ours)")
     .replace(" (our corpus)", "").replace(" (multilingual)", "").replace(" (HF)", "").replace(" (PyPI)", "")
     .replace(" tokenizer", "").replace("SentencePiece ", "SentencePiece ").replace(" (o200k)", "");
   const sys = [...d.systems].sort((a, b) => b.f1 - a.f1);
   for (const s of sys) {
-    const nn = /Neural/.test(s.name);
+    const nn = /Rules/.test(s.name);
     const li = el("li", { class: (s.ours ? "ours" : "") + (nn ? " nn" : ""), tabindex: "0",
       "aria-label": `${s.name}: cut-point score ${s.f1}, ${s.exact} percent of words exactly right, standard words ${s.f1_standard}, slang ${s.f1_slang}` });
     const fill = el("div", { class: "fill" });
@@ -429,20 +432,20 @@ function renderScores(d) {
       el("span", { class: "tip", text: `${s.exact}% of words exactly right. Score on standard words ${s.f1_standard}, on slang ${s.f1_slang}.` }));
     bars.append(li);
   }
-  const hasNN = d.kinds.some(k => k.neural > 0);
+  const hasNN = d.kinds.some(k => k.rules > 0);
   const t = $("#kinds");
   const head = el("tr", {}, el("th", { text: "Kind" }), el("th", { class: "n", text: "Words" }), el("th", { class: "n", text: "KinSeg" }));
-  if (hasNN) head.append(el("th", { class: "n", text: "Neural net" }));
+  if (hasNN) head.append(el("th", { class: "n", text: "KinSeg-Rules" }));
   head.append(el("th", { class: "n", text: "GPT-4o" }));
   t.append(el("thead", {}, head));
   const tb = el("tbody");
-  const tot = { label: "All 100 words", words: 0, kinseg: 0, neural: 0, gpt4o: 0 };
+  const tot = { label: "All 100 words", words: 0, kinseg: 0, rules: 0, gpt4o: 0 };
   for (const k of [...d.kinds, null]) {
     const r = k || tot;
-    if (k) for (const f of ["words", "kinseg", "neural", "gpt4o"]) tot[f] += k[f];
+    if (k) for (const f of ["words", "kinseg", "rules", "gpt4o"]) tot[f] += k[f];
     const tr = el("tr", { class: k ? "" : "total" }, el("td", { text: r.label }), el("td", { class: "n", text: r.words }),
       el("td", { class: "n", text: r.kinseg }));
-    if (hasNN) tr.append(el("td", { class: "n", text: r.neural }));
+    if (hasNN) tr.append(el("td", { class: "n", text: r.rules }));
     tr.append(el("td", { class: "n", text: r.gpt4o }));
     tb.append(tr);
   }
@@ -466,7 +469,7 @@ function renderGold(hasNN) {
     const tr = el("tr", {}, el("td", { class: "wd" }, b), el("td", { class: "kind", text: kind }),
       el("td", { "data-l": "Correct", text: g.gold }),
       el("td", { "data-l": "KinSeg" }, mark(g.kinseg_ok), g.kinseg));
-    if (hasNN) tr.append(el("td", { "data-l": "Neural net" }, mark(g.neural_ok), g.neural));
+    if (hasNN) tr.append(el("td", { "data-l": "KinSeg-Rules" }, mark(g.rules_ok), g.rules));
     tr.append(el("td", { "data-l": "GPT-4o" }, g.gpt4o));
     body.append(tr);
   }

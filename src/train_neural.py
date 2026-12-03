@@ -1,10 +1,10 @@
-"""Train KinSeg-Neural (char BiLSTM) by distillation from the KinSeg engine.
+"""Train KinSeg, the char BiLSTM segmenter, by distillation from KinSeg-Rules (the rule engine).
 
 Training data (no gold labels used, and the 100 gold words are removed):
-  - corpus word types (freq >= 2) labelled by the KinSeg engine (teacher)
+  - corpus word types (freq >= 2) labelled by KinSeg-Rules (teacher)
   - synthetic code-switch words: real Kinyarwanda prefix chains taken from teacher analyses
     + an English verb + ing/inz + final vowel (e.g. ba|ra|uploading|a), labelled by construction
-Outputs: models/kinseg_neural.bin (PyTorch), models/kinseg_neural.npz (NumPy), logs on stdout.
+Outputs: models/kinseg.bin (PyTorch), models/kinseg.npz (NumPy), logs on stdout.
 """
 import csv
 import json
@@ -129,7 +129,7 @@ def main():
     opt = torch.optim.Adam(net.parameters(), lr=2e-3)
     ce = nn.CrossEntropyLoss(ignore_index=-100)
     best, best_state, start = -1, None, 0
-    ckpt_path = os.path.join(ROOT, "models", "kinseg_neural_ckpt.pt")
+    ckpt_path = os.path.join(ROOT, "models", "kinseg_ckpt.pt")
     if os.path.exists(ckpt_path) and "--fresh" not in sys.argv:  # resume where the last run stopped
         ck = torch.load(ckpt_path, weights_only=False)
         if ck["vocab"] == vocab:
@@ -176,12 +176,12 @@ def export(state, cfg, vocab, best):
     net = BiLSTMSegmenter(len(vocab) + 2)
     net.load_state_dict(state)
     torch.save({"state_dict": net.state_dict(), "cfg": net.cfg, "vocab": vocab, "roles": ROLES},
-               os.path.join(ROOT, "models", "kinseg_neural.bin"))
+               os.path.join(ROOT, "models", "kinseg.bin"))
     arrays = {k: v.numpy() for k, v in net.state_dict().items()}
     arrays["__meta__"] = np.array(json.dumps({"vocab": vocab, "cfg": net.cfg, "roles": ROLES}))
-    np.savez_compressed(os.path.join(ROOT, "models", "kinseg_neural.npz"), **arrays)
+    np.savez_compressed(os.path.join(ROOT, "models", "kinseg.npz"), **arrays)
     n_params = sum(p.numel() for p in net.parameters())
-    print(f"  saved models/kinseg_neural.bin + .npz ({n_params/1e6:.2f}M parameters), dev {best:.2f}%", flush=True)
+    print(f"  saved models/kinseg.bin + .npz ({n_params/1e6:.2f}M parameters), dev {best:.2f}%", flush=True)
 
 
 if __name__ == "__main__":
