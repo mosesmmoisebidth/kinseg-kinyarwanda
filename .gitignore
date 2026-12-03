@@ -1,7 +1,10 @@
 .venv/
 __pycache__/
 *.pyc
-data/
-external/
-logs/
+/data/
+/external/
+/logs/
 *.pdf
+web/lib/
+web/.vercel/
+models/kinseg_neural_ckpt.pt

@@ -40,7 +40,7 @@ def fig_benchmark(rows):
     ax.set_axisbelow(True)
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
-    ax.set_title("Where do tokenizers split Kinyarwanda words? Agreement with morpheme boundaries",
+    ax.set_title("How often each tokenizer cuts at real morpheme boundaries",
                  loc="left", fontsize=15, color=INK, pad=14)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig1_benchmark_f1.png"))

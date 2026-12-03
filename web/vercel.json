@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/segment.py": {
+      "includeFiles": "lib/**",
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  }
+}

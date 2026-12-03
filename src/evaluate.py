@@ -68,6 +68,11 @@ def load_systems():
     from kinseg_engine import KinSeg
     ks = KinSeg.load(os.path.join(ROOT, "models", "kinseg_engine.json"))
     systems["KinSeg (ours: DeepKIN-guided)"] = ks.segment
+    neural_path = os.path.join(ROOT, "models", "kinseg_neural.bin")
+    if os.path.exists(neural_path):
+        from neural import KinSegNeural
+        nm = KinSegNeural.from_pretrained(neural_path)
+        systems["KinSeg-Neural (ours: BiLSTM .bin)"] = nm.segment
     return systems
 
 

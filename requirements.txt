@@ -7,3 +7,5 @@ transformers
 tokenizers
 tiktoken
 kin-tokenizer
+numpy
+torch

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinSeg: split Kinyarwanda words into their parts</title>
+<meta name="description" content="Type Kinyarwanda, including slang, and see every word split into prefixes, root and endings. Compared with the GPT-4o tokenizer on 100 test words.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 24 8 8l8 16 8-16 8 16' fill='none' stroke='%231c1a17' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #ffffff;
+  --ink: #1c1a17;
+  --muted: #6e6860;
+  --rule: #e6e2dc;
+  --wash: #f6f5f3;
+  --prefix: #2463eb;
+  --root: #c2410c;
+  --suffix: #2b8a3e;
+  --foreign: #7b2cbf;
+  --word: #57606a;
+  --good: #1a7f37;
+  --bad: #cf222e;
+  --serif: "Gentium Book Plus", "Gentium Plus", Georgia, serif;
+  --sans: "Andika", "Segoe UI", system-ui, sans-serif;
+  --measure: 66ch;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+}
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--prefix); outline-offset: 3px; border-radius: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* imigongo band: the one piece of decoration */
+.band {
+  height: 18px;
+  background:
+    linear-gradient(135deg, var(--ink) 25%, transparent 25%) -9px 0 / 18px 18px,
+    linear-gradient(225deg, var(--ink) 25%, transparent 25%) -9px 0 / 18px 18px,
+    linear-gradient(315deg, var(--ink) 25%, transparent 25%) 0 0 / 18px 18px,
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%) 0 0 / 18px 18px;
+  background-color: var(--paper);
+  border-bottom: 3px solid var(--ink);
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+header.top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 22px 0 0;
+}
+.brand { font: 700 20px/1 var(--serif); letter-spacing: 0.01em; text-decoration: none; }
+.top nav { display: flex; gap: 22px; font-size: 15px; }
+
+/* hero */
+.hero { padding: 64px 0 28px; }
+h1 {
+  font: 400 clamp(40px, 6.4vw, 76px)/1.02 var(--serif);
+  letter-spacing: -0.015em;
+  margin: 0 0 24px;
+  max-width: 15ch;
+}
+.lede { max-width: var(--measure); color: var(--ink); font-size: 18px; margin: 0; }
+.lede em { font-family: var(--serif); font-size: 1.08em; }
+
+/* the tool */
+.tool { margin-top: 40px; }
+.tool label { display: block; font-weight: 700; margin-bottom: 8px; }
+.entry { display: flex; gap: 12px; align-items: stretch; }
+textarea {
+  flex: 1; min-height: 64px; resize: vertical;
+  font: 400 22px/1.35 var(--serif); color: var(--ink);
+  padding: 16px 18px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper);
+}
+textarea::placeholder { color: #a39d94; }
+button.go {
+  font: 700 17px/1 var(--sans); color: var(--paper); background: var(--ink);
+  border: 2px solid var(--ink); border-radius: 6px; padding: 0 26px; cursor: pointer; white-space: nowrap;
+}
+button.go:hover { background: #3a3631; }
+button.go[disabled] { opacity: .65; cursor: progress; }
+.tries { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 14px; align-items: center; font-size: 15px; }
+.tries span { color: var(--muted); margin-right: 2px; }
+.tries button {
+  font: 400 15px/1 var(--serif); color: var(--ink); background: var(--wash);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 8px 13px; cursor: pointer;
+}
+.tries button:hover { border-color: var(--ink); }
+.msg { min-height: 24px; margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+.msg.err { color: var(--bad); }
+
+/* results: interlinear gloss */
+.out { display: flex; flex-wrap: wrap; gap: 30px 40px; margin-top: 18px; padding: 8px 0 8px; }
+.w { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pieces { display: flex; gap: 0; transition: gap .55s cubic-bezier(.2,.8,.2,1); }
+.split .pieces { gap: 7px; }
+.p { display: flex; flex-direction: column; align-items: flex-start; }
+.p b {
+  font: 400 clamp(26px, 3.2vw, 36px)/1.1 var(--serif); color: var(--c);
+  padding-bottom: 6px; border-bottom: 5px solid var(--c);
+  width: 100%;
+}
+.p small {
+  font-size: 12.5px; line-height: 1.25; color: var(--muted); margin-top: 6px; white-space: nowrap;
+  opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease;
+}
+.split .p small { opacity: 1; transform: none; }
+.p.prefix { --c: var(--prefix); }
+.p.root { --c: var(--root); }
+.p.suffix { --c: var(--suffix); }
+.p.foreign { --c: var(--foreign); }
+.p.word { --c: var(--word); }
+.punct { font: 400 34px/1.1 var(--serif); color: var(--muted); align-self: flex-start; margin-left: -28px; }
+.alt { font-size: 14px; line-height: 1.5; color: var(--muted); display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
+.alt dt { white-space: nowrap; }
+.alt dd { margin: 0; font-family: var(--serif); font-size: 15.5px; color: var(--ink); word-break: break-word; }
+.alt i { font-style: normal; color: #b8b1a7; padding: 0 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 14px; color: var(--muted); }
+.legend span::before {
+  content: ""; display: inline-block; width: 18px; height: 5px; margin-right: 8px; vertical-align: middle;
+  background: var(--c);
+}
+
+/* sections */
+section.block { padding: 72px 0 8px; }
+h2 { font: 400 clamp(30px, 3.6vw, 42px)/1.1 var(--serif); margin: 0 0 14px; letter-spacing: -0.01em; }
+.sub { max-width: var(--measure); color: var(--muted); margin: 0 0 34px; }
+.cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: start; }
+h3 { font: 700 21px/1.3 var(--sans); margin: 0 0 16px; }
+
+/* bar chart */
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bars li { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 14px; font-size: 14.5px; position: relative; }
+.bars .name { text-align: right; line-height: 1.25; }
+.bars .ours .name { font-weight: 700; }
+.track { position: relative; height: 26px; }
+.fill { height: 100%; background: #b6bcc6; border-radius: 0 4px 4px 0; transform-origin: left; }
+.ours .fill { background: var(--prefix); }
+.ours.nn .fill { background: #7fa3f3; }
+.val { position: absolute; top: 50%; transform: translateY(-50%); padding-left: 8px; font-weight: 700; font-size: 14px; }
+.bars li:hover .fill, .bars li:focus-within .fill { filter: brightness(.92); }
+.tip {
+  position: absolute; z-index: 5; left: 214px; top: 30px; background: var(--ink); color: var(--paper);
+  font-size: 13px; line-height: 1.45; padding: 8px 11px; border-radius: 5px; pointer-events: none; white-space: nowrap;
+  opacity: 0; transition: opacity .12s;
+}
+.bars li:hover .tip, .bars li:focus .tip { opacity: 1; }
+.axis { display: grid; grid-template-columns: 200px 1fr; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.axis div:last-child { display: flex; justify-content: space-between; border-top: 1px solid #c2c2c2; padding-top: 4px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-weight: 700; padding: 0 10px 10px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: 0; }
+.note { font-size: 13.5px; color: var(--muted); margin-top: 12px; max-width: 52ch; }
+
+/* gold list */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; margin-bottom: 22px; }
+.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.seg button {
+  font: 400 15px/1 var(--sans); background: var(--paper); color: var(--ink); border: 0; padding: 10px 14px; cursor: pointer;
+  border-right: 1px solid var(--rule);
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.check { display: inline-flex; gap: 8px; align-items: center; font-size: 15px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--ink); }
+.gold td { font-family: var(--serif); font-size: 17px; }
+.gold td.kind { font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+.gold td.wd button {
+  font: 700 17px/1.3 var(--serif); background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px;
+}
+.gold td.wd button:hover { text-decoration-color: var(--ink); }
+.ok, .no { font-family: var(--sans); font-size: 13px; font-weight: 700; margin-right: 8px; white-space: nowrap; }
+.ok { color: var(--good); }
+.no { color: var(--bad); }
+.count { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+
+/* pipeline */
+ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; border-top: 2px solid var(--ink); }
+ol.steps li { counter-increment: s; padding: 18px 22px 0 0; }
+ol.steps li::before { content: counter(s); display: block; font: 400 44px/1 var(--serif); color: var(--muted); margin-bottom: 12px; }
+ol.steps h3 { margin-bottom: 8px; }
+ol.steps p { margin: 0; font-size: 15px; color: #3d3934; }
+.ex { font-family: var(--serif); white-space: nowrap; }
+.downloads { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+.downloads a {
+  display: inline-flex; flex-direction: column; gap: 2px; padding: 14px 18px; border: 1.5px solid var(--ink);
+  border-radius: 6px; text-decoration: none; min-width: 230px;
+}
+.downloads a span { font-size: 13.5px; color: var(--muted); }
+.downloads a strong { font-size: 16px; }
+.downloads a:hover { background: var(--wash); }
+
+footer { margin-top: 96px; border-top: 1px solid var(--rule); padding: 26px 0 46px; font-size: 14px; color: var(--muted); }
+footer p { margin: 0 0 6px; max-width: 80ch; }
+
+@media (max-width: 900px) {
+  .cols { grid-template-columns: 1fr; gap: 44px; }
+  ol.steps { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .hero { padding-top: 40px; }
+  .entry { flex-direction: column; }
+  button.go { padding: 15px; }
+  textarea { font-size: 20px; }
+  .out { gap: 26px 28px; }
+  .bars li, .axis { grid-template-columns: 112px 1fr; gap: 10px; }
+  .bars .name { font-size: 13px; }
+  .tip { left: 0; top: 30px; white-space: normal; width: 230px; }
+  ol.steps { grid-template-columns: 1fr; }
+  .top nav { gap: 14px; font-size: 14px; }
+  .gold thead { display: none; }
+  .gold tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .gold td { border: 0; padding: 0; }
+  .gold td.wd { grid-column: 1 / -1; }
+  .gold td[data-l]::before { content: attr(data-l); display: block; font: 400 12px/1.4 var(--sans); color: var(--muted); }
+  .gold td.kind { grid-column: 1 / -1; order: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pieces, .p small, .fill { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">KinSeg</a>
+    <nav aria-label="Project links">
+      <a href="#scores">Scores</a>
+      <a href="#words">Test words</a>
+      <a href="https://github.com/mosesmmoisebidth/kinseg-kinyarwanda">Code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>See the parts inside every Kinyarwanda word.</h1>
+      <p class="lede">One Kinyarwanda verb can carry a whole English sentence: <em>twarahamubonye</em> means
+        &ldquo;we saw him there&rdquo;. KinSeg splits each word into its prefixes, root and endings, undoes
+        sound changes like <em>ku + iga = kwiga</em>, and keeps the English inside slang whole.</p>
+
+      <form class="tool" id="tool" autocomplete="off">
+        <label for="text">Kinyarwanda text</label>
+        <div class="entry">
+          <textarea id="text" name="text" rows="2" maxlength="500" spellcheck="false"
+            placeholder="Type a word or a sentence, slang welcome">Bro ndagukunda kdi nzagupostinga</textarea>
+          <button class="go" id="go" type="submit">Split words</button>
+        </div>
+        <div class="tries" id="tries"><span>Try</span></div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="out" id="out" aria-live="polite"></div>
+      <div class="legend" id="legend" hidden>
+        <span style="--c:var(--prefix)">Prefix</span>
+        <span style="--c:var(--root)">Root</span>
+        <span style="--c:var(--suffix)">Ending</span>
+        <span style="--c:var(--foreign)">English part, kept whole</span>
+        <span style="--c:var(--word)">Whole word</span>
+      </div>
+    </section>
+
+    <section class="block" id="scores">
+      <h2>How it scores on 100 test words</h2>
+      <p class="sub">We wrote the correct split for 100 words: 41 verbs, 29 nouns, 9 possessives, adjectives and
+        numerals, and 21 slang words from tweets. A system scores when it cuts a word at the same places we did.</p>
+      <div class="cols">
+        <div>
+          <h3>How well each system finds the cut points, 0 to 100</h3>
+          <p class="note" style="margin:-8px 0 18px">This score (boundary F1) rewards cutting where a word really breaks
+            and punishes extra or missing cuts. For <span class="ex">ndagukunda</span>, the correct cuts are
+            <span class="ex">n|da|gu|kund|a</span>; GPT-4o cuts <span class="ex">nd|ag|uk|unda</span> and scores 0.</p>
+          <ul class="bars" id="bars"></ul>
+          <div class="axis" aria-hidden="true"><div></div><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
+        </div>
+        <div>
+          <h3>Words split exactly right, by kind of word</h3>
+          <table id="kinds"></table>
+          <p class="note">The correct splits are a team draft. 49 of the 100 words change sound when the parts join,
+            which is where general tokenizers fail most.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="words">
+      <h2>Every test word</h2>
+      <p class="sub">Select a word to split it live above.</p>
+      <div class="filters">
+        <div class="seg" id="kindFilter" role="group" aria-label="Kind of word"></div>
+        <label class="check"><input type="checkbox" id="onlyWrong"> Only words KinSeg gets wrong</label>
+      </div>
+      <table class="gold">
+        <thead><tr><th>Word</th><th>Kind</th><th>Correct split</th><th>KinSeg</th><th id="nnHead">Neural net</th><th>GPT-4o tokenizer</th></tr></thead>
+        <tbody id="goldBody"></tbody>
+      </table>
+      <p class="count" id="goldCount"></p>
+    </section>
+
+    <section class="block" id="how">
+      <h2>How it works</h2>
+      <p class="sub">No word lists of right answers were used for training. The model learns from raw text, guided by
+        the structure of the language.</p>
+      <ol class="steps">
+        <li><h3>Read the language</h3><p>4.78 million words of Kinyarwanda: news, Wikipedia, MasakhaPOS, translated
+          GLUE and tweets full of slang.</p></li>
+        <li><h3>Know the word shapes</h3><p>DeepKIN's slot tables give the order of subject, tense, object, root and
+          endings, plus sound rules like <span class="ex">mu + a = mwa</span>.</p></li>
+        <li><h3>Learn what is likely</h3><p>A cost model picks the most likely split, guided by 73,566 words that
+          DeepKIN's own analyzer already parsed.</p></li>
+        <li><h3>Keep English whole</h3><p>Letters that cannot be Kinyarwanda mark an English part, so
+          <span class="ex">barazipostinga</span> becomes <span class="ex">ba|ra|zi|posting|a</span>.</p></li>
+      </ol>
+      <div class="downloads">
+        <a href="https://github.com/mosesmmoisebidth/kinseg-kinyarwanda/releases/latest"><strong>Download the neural net</strong><span>kinseg_neural.bin, PyTorch, CPU</span></a>
+        <a href="https://colab.research.google.com/github/mosesmmoisebidth/kinseg-kinyarwanda/blob/main/KinSeg_Colab.ipynb"><strong>Run everything in Colab</strong><span>Rebuild, benchmark, download results</span></a>
+        <a href="https://github.com/mosesmmoisebidth/kinseg-kinyarwanda"><strong>Read the code</strong><span>GitHub, MIT parts of DeepKIN included</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Justin, Aidan and Moses. Built on DeepKIN by Antoine Nzeyimana (MIT licensed tables and published
+      analyses). Tweets from AfriSenti, part-of-speech data from MasakhaPOS.</p>
+    <p>The GPT-4o column shows how OpenAI's o200k tokenizer cuts the same word, for comparison.</p>
+  </footer>
+</div>
+
+<script>
+const EXAMPLES = [
+  "Twarahamubonye",
+  "Abanyeshuri barakoresha mudasobwa",
+  "Ntitwagiye ku ishuri uyu munsi",
+  "Yaramubookinze ariko ntiyaje",
+  "Murakoze cyane"
+];
+const $ = (s) => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let DATA = null;
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+}
+function joined(pieces) {
+  const f = document.createDocumentFragment();
+  pieces.forEach((p, i) => { if (i) f.append(el("i", { text: "|" })); f.append(p); });
+  return f;
+}
+
+function renderWords(words) {
+  const out = $("#out");
+  out.classList.remove("split");
+  out.replaceChildren();
+  for (const w of words) {
+    if (w.punct) { out.append(el("span", { class: "punct", text: w.word })); continue; }
+    const pieces = el("div", { class: "pieces" });
+    for (const p of w.engine) {
+      pieces.append(el("span", { class: "p " + p.role, title: p.label },
+        el("b", { text: p.piece }), el("small", { text: p.short || p.role })));
+    }
+    const alt = el("dl", { class: "alt" });
+    if (w.neural && w.neural.length) alt.append(el("dt", { text: "Neural net" }), el("dd", {}, joined(w.neural.map(p => p.piece))));
+    if (w.gpt4o && w.gpt4o.length) alt.append(el("dt", { text: "GPT-4o" }), el("dd", {}, joined(w.gpt4o)));
+    out.append(el("div", { class: "w", "aria-label": w.word + " split as " + w.engine.map(p => p.piece).join(" ") }, pieces, alt));
+  }
+  $("#legend").hidden = false;
+  if (reduce) out.classList.add("split");
+  else requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => out.classList.add("split"), 120)));
+}
+
+async function split(text) {
+  const msg = $("#msg"), go = $("#go");
+  text = text.trim();
+  if (!text) { msg.className = "msg err"; msg.textContent = "Type a Kinyarwanda word or sentence first."; return; }
+  go.disabled = true; go.textContent = "Splitting…";
+  msg.className = "msg"; msg.textContent = "";
+  const slow = setTimeout(() => { msg.textContent = "Starting the model, this takes a few seconds the first time."; }, 1500);
+  try {
+    const r = await fetch("/api/segment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ("The model answered with status " + r.status + ". Try again in a few seconds."));
+    const n = j.words.filter(w => !w.punct);
+    const parts = n.reduce((a, w) => a + w.engine.length, 0);
+    const gpt = n.reduce((a, w) => a + (w.gpt4o ? w.gpt4o.length : 0), 0);
+    renderWords(j.words);
+    msg.textContent = `${n.length} ${n.length === 1 ? "word" : "words"}, ${parts} parts.` + (gpt ? ` GPT-4o's tokenizer cuts the same text into ${gpt} pieces.` : "");
+  } catch (e) {
+    msg.className = "msg err";
+    msg.textContent = e.message.includes("fetch") ? "The model could not be reached. Check your connection and split again." : e.message;
+  } finally {
+    clearTimeout(slow);
+    go.disabled = false; go.textContent = "Split words";
+  }
+}
+
+function renderScores(d) {
+  const bars = $("#bars");
+  const short = (s) => s.replace(" (ours: DeepKIN-guided)", " (ours)").replace(" (ours: BiLSTM .bin)", " (ours)")
+    .replace(" (our corpus)", "").replace(" (multilingual)", "").replace(" (HF)", "").replace(" (PyPI)", "")
+    .replace(" tokenizer", "").replace("SentencePiece ", "SentencePiece ").replace(" (o200k)", "");
+  const sys = [...d.systems].sort((a, b) => b.f1 - a.f1);
+  for (const s of sys) {
+    const nn = /Neural/.test(s.name);
+    const li = el("li", { class: (s.ours ? "ours" : "") + (nn ? " nn" : ""), tabindex: "0",
+      "aria-label": `${s.name}: cut-point score ${s.f1}, ${s.exact} percent of words exactly right, standard words ${s.f1_standard}, slang ${s.f1_slang}` });
+    const fill = el("div", { class: "fill" });
+    fill.style.width = s.f1 + "%";
+    const val = el("span", { class: "val", text: s.f1.toFixed(1) });
+    val.style.left = s.f1 + "%";
+    li.append(el("span", { class: "name", text: short(s.name) }), el("div", { class: "track" }, fill, val),
+      el("span", { class: "tip", text: `${s.exact}% of words exactly right. Score on standard words ${s.f1_standard}, on slang ${s.f1_slang}.` }));
+    bars.append(li);
+  }
+  const hasNN = d.kinds.some(k => k.neural > 0);
+  const t = $("#kinds");
+  const head = el("tr", {}, el("th", { text: "Kind" }), el("th", { class: "n", text: "Words" }), el("th", { class: "n", text: "KinSeg" }));
+  if (hasNN) head.append(el("th", { class: "n", text: "Neural net" }));
+  head.append(el("th", { class: "n", text: "GPT-4o" }));
+  t.append(el("thead", {}, head));
+  const tb = el("tbody");
+  const tot = { label: "All 100 words", words: 0, kinseg: 0, neural: 0, gpt4o: 0 };
+  for (const k of [...d.kinds, null]) {
+    const r = k || tot;
+    if (k) for (const f of ["words", "kinseg", "neural", "gpt4o"]) tot[f] += k[f];
+    const tr = el("tr", { class: k ? "" : "total" }, el("td", { text: r.label }), el("td", { class: "n", text: r.words }),
+      el("td", { class: "n", text: r.kinseg }));
+    if (hasNN) tr.append(el("td", { class: "n", text: r.neural }));
+    tr.append(el("td", { class: "n", text: r.gpt4o }));
+    tb.append(tr);
+  }
+  t.append(tb);
+  if (!hasNN) $("#nnHead").remove();
+  return hasNN;
+}
+
+let kindSel = "all";
+function renderGold(hasNN) {
+  const body = $("#goldBody");
+  body.replaceChildren();
+  const onlyWrong = $("#onlyWrong").checked;
+  const rows = DATA.gold.filter(g => (kindSel === "all" || g.kind === kindSel) && (!onlyWrong || !g.kinseg_ok));
+  const mark = (ok) => el("span", { class: ok ? "ok" : "no", text: ok ? "✓ right" : "✗ wrong" });
+  const kindName = { verb: "verb", noun: "noun", other: "other", slang: "slang" };
+  for (const g of rows) {
+    const b = el("button", { type: "button", text: g.word, "aria-label": "Split " + g.word + " above" });
+    b.addEventListener("click", () => { $("#text").value = g.word; scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); split(g.word); });
+    const kind = g.kind === "slang" ? "slang: " + g.subkind : (kindName[g.kind] + (g.subkind && g.kind === "other" ? ": " + g.subkind.toLowerCase() : ""));
+    const tr = el("tr", {}, el("td", { class: "wd" }, b), el("td", { class: "kind", text: kind }),
+      el("td", { "data-l": "Correct", text: g.gold }),
+      el("td", { "data-l": "KinSeg" }, mark(g.kinseg_ok), g.kinseg));
+    if (hasNN) tr.append(el("td", { "data-l": "Neural net" }, mark(g.neural_ok), g.neural));
+    tr.append(el("td", { "data-l": "GPT-4o" }, g.gpt4o));
+    body.append(tr);
+  }
+  const right = rows.filter(g => g.kinseg_ok).length;
+  $("#goldCount").textContent = `${rows.length} words shown. KinSeg splits ${right} of them exactly right.`;
+}
+
+function setupFilters(hasNN) {
+  const seg = $("#kindFilter");
+  const counts = { all: DATA.gold.length };
+  for (const g of DATA.gold) counts[g.kind] = (counts[g.kind] || 0) + 1;
+  const opts = [["all", "All"], ["verb", "Verbs"], ["noun", "Nouns"], ["other", "Other"], ["slang", "Slang"]];
+  for (const [k, label] of opts) {
+    const b = el("button", { type: "button", "aria-pressed": String(k === kindSel), text: `${label} ${counts[k] || 0}` });
+    b.addEventListener("click", () => {
+      kindSel = k;
+      seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      renderGold(hasNN);
+    });
+    seg.append(b);
+  }
+  $("#onlyWrong").addEventListener("change", () => renderGold(hasNN));
+}
+
+const tries = $("#tries");
+for (const ex of EXAMPLES) {
+  const b = el("button", { type: "button", text: ex });
+  b.addEventListener("click", () => { $("#text").value = ex; split(ex); });
+  tries.append(b);
+}
+$("#tool").addEventListener("submit", (e) => { e.preventDefault(); split($("#text").value); });
+$("#text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); split(e.target.value); } });
+
+fetch("assets/results.json").then(r => r.json()).then(d => {
+  DATA = d;
+  const hasNN = renderScores(d);
+  setupFilters(hasNN);
+  renderGold(hasNN);
+});
+split($("#text").value);
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 | System | Boundary F1 (all) | Exact match (all) | F1 standard | F1 slang | Exact slang | Pieces/word |
 |---|---|---|---|---|---|---|
+| KinSeg-Neural (ours: BiLSTM .bin) | 89.5 | 71% | 90.3 | 86.3 | 71% | 3.33 |
 | KinSeg (ours: DeepKIN-guided) | 85.7 | 61% | 85.2 | 87.5 | 67% | 3.17 |
 | XLM-R tokenizer (multilingual) | 37.7 | 9% | 37.7 | 37.8 | 14% | 2.97 |
 | kin-tokenizer (PyPI) | 34.0 | 5% | 34.1 | 33.6 | 19% | 2.69 |

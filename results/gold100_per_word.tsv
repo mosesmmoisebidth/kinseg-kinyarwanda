@@ -1,0 +1,101 @@
+id	word	kind	subkind	gold	KinSeg	KinSeg_correct	KinSeg-Neural	KinSeg-Neural_correct
+1	umuntu	noun	N	u|mu|ntu	u|mu|ntu	1	u|mu|ntu	1
+2	abantu	noun	N	a|ba|ntu	a|ba|ntu	1	a|ba|ntu	1
+3	umwana	noun	N	u|mw|ana	umwana	0	u|mwana	0
+4	abana	noun	N	a|b|ana	a|ba|na	0	a|ban|a	0
+5	igihugu	noun	N	i|gi|hugu	igihugu	0	i|gi|hugu	1
+6	ibihugu	noun	N	i|bi|hugu	i|bi|hugu	1	i|bi|hugu	1
+7	inka	noun	N	i|n|ka	i|n|ka	1	i|n|ka	1
+8	imbwa	noun	N	i|m|bwa	imbwa	0	imbwa	0
+9	amazi	noun	N	a|ma|zi	a|ma|zi	1	a|ma|zi	1
+10	ijambo	noun	N	i|jambo	i|jambo	1	i|jambo	1
+11	amagambo	noun	N	a|ma|gambo	a|magambo	0	a|ma|gambo	1
+12	urugendo	noun	N	u|ru|gendo	urugendo	0	u|ru|gendo	1
+13	akazi	noun	N	a|ka|zi	a|kazi	0	a|kazi	0
+14	ubuzima	noun	N	u|bu|zima	u|bu|zima	1	u|bu|zima	1
+15	ukuboko	noun	N	u|ku|boko	u|ku|boko	1	u|ku|boko	1
+16	ahantu	noun	N	a|ha|ntu	ahantu	0	a|ha|ntu	1
+17	imisozi	noun	N	i|mi|sozi	i|mi|sozi	1	i|mi|sozi	1
+18	icyumba	noun	N	i|cy|umba	i|cy|umba	1	i|cy|umba	1
+19	ibyumba	noun	N	i|by|umba	i|by|umba	1	i|by|umba	1
+20	abanyeshuri	noun	N	a|ba|nyeshuri	a|banyeshuri	0	a|ba|nyeshuri	1
+21	amafaranga	noun	N	a|ma|faranga	a|ma|faranga	1	a|ma|faranga	1
+22	uburenganzira	noun	N	u|bu|renganzira	uburenganzira	0	u|bu|renganzira	1
+23	urubyiruko	noun	N	u|ru|byiruko	urubyiruko	0	u|ru|byiruko	1
+24	impamyabumenyi	noun	N	i|m|pamyabumenyi	impamyabumenyi	0	i|m|pamyabumenyi	1
+25	ubushakashatsi	noun	N	u|bu|shakashatsi	ubushakashatsi	0	u|bu|shakashatsi	1
+26	ibitekerezo	noun	N	i|bi|tekerezo	i|bi|tekerezo	1	i|bi|tekerezo	1
+27	abanyarwanda	noun	N	a|ba|nyarwanda	abanyarwanda	0	a|ba|nyarwanda	1
+28	utuntu	noun	N	u|tu|ntu	u|tu|ntu	1	u|tu|ntu	1
+29	abanyamakuru	noun	N	a|ba|nyamakuru	a|ba|nyamakuru	1	a|ba|nyamakuru	1
+30	murakoze	verb	V	mu|ra|koz|e	mu|ra|koz|e	1	mu|ra|koz|e	1
+31	mwaramutse	verb	V	mw|a|ramuts|e	mw|a|ramuts|e	1	mw|aramuts|e	0
+32	ndagukunda	verb	V	n|da|gu|kund|a	n|da|gu|kund|a	1	n|da|gu|kund|a	1
+33	ndabakunda	verb	V	n|da|ba|kund|a	n|da|bakund|a	0	n|da|ba|kund|a	1
+34	kwiga	verb	V	kw|ig|a	kw|ig|a	1	kw|ig|a	1
+35	gukora	verb	V	gu|kor|a	gu|kor|a	1	gu|kor|a	1
+36	kuvuga	verb	V	ku|vug|a	ku|vug|a	1	ku|vug|a	1
+37	gutekereza	verb	V	gu|tekerez|a	gu|tek|er|ez|a	0	gu|tek|er|ez|a	0
+38	yagize	verb	V	y|a|giz|e	ya|giz|e	0	ya|giz|e	0
+39	twagiye	verb	V	tw|a|gi|ye	tw|agi|ye	0	tw|agi|ye	0
+40	ntitwagiye	verb	V	nti|tw|a|gi|ye	nti|tw|agi|ye	0	nti|tw|agi|ye	0
+41	sinumva	verb	V	si|n|umv|a	si|n|umv|a	1	si|n|umv|a	1
+42	turakora	verb	V	tu|ra|kor|a	tu|ra|kor|a	1	tu|ra|kor|a	1
+43	barabikoze	verb	V	ba|ra|bi|koz|e	ba|ra|bi|koz|e	1	ba|ra|bi|koz|e	1
+44	twarahamubonye	verb	V	tw|ara|ha|mu|bon|ye	tw|ara|ha|mu|bon|ye	1	tw|ara|ha|mu|bon|ye	1
+45	biradutangaza	verb	V	bi|ra|du|tangaz|a	bi|ra|du|tangaz|a	1	bi|ra|du|tangaz|a	1
+46	barakoresha	verb	V	ba|ra|kor|esh|a	ba|ra|kor|esh|a	1	ba|ra|kor|esh|a	1
+47	gukoreshwa	verb	V	gu|kor|esh|w|a	gu|kor|esh|w|a	1	gu|kor|esh|w|a	1
+48	gukorera	verb	V	gu|kor|er|a	gu|kor|er|a	1	gu|kor|er|a	1
+49	bakorana	verb	V	ba|kor|an|a	ba|kor|an|a	1	ba|kor|an|a	1
+50	kubwira	verb	V	ku|bwir|a	kubw|ir|a	0	kubw|ir|a	0
+51	nkubwire	verb	V	n|ku|bwir|e	n|kubw|ir|e	0	n|kubw|ir|e	0
+52	ntimucikwe	verb	V	nti|mu|cik|w|e	nti|mu|cik|w|e	1	nti|mu|cik|w|e	1
+53	mudufashe	verb	V	mu|du|fash|e	mu|du|fash|e	1	mu|du|fash|e	1
+54	ndabona	verb	V	n|da|bon|a	n|da|bon|a	1	n|da|bon|a	1
+55	wasanga	verb	V	w|a|sang|a	w|a|sang|a	1	w|a|sang|a	1
+56	umbwire	verb	V	u|m|bwir|e	umbwire	0	umbwire	0
+57	uravuze	verb	V	u|ra|vuz|e	u|ra|vuz|e	1	u|ra|vuz|e	1
+58	ndakurahiye	verb	V	n|da|ku|rahiy|e	n|da|ku|rahi|ye	0	n|da|ku|rahi|ye	0
+59	dutegereze	verb	V	du|tegerez|e	du|teg|er|ez|e	0	du|teg|er|ez|e	0
+60	tuzatsinda	verb	V	tu|za|tsind|a	tu|za|tsind|a	1	tu|za|tsind|a	1
+61	ntucikwe	verb	V	nt|u|cik|w|e	nt|u|cik|w|e	1	nt|u|cik|w|e	1
+62	kugaragara	verb	V	ku|garagar|a	ku|garagar|a	1	ku|garagar|a	1
+63	byagaragaye	verb	V	by|a|garagay|e	by|agaraga|ye	0	by|agaraga|ye	0
+64	bitandukanye	verb	V	bi|tanduk|an|ye	bi|tandukany|e	0	bi|tandukany|e	0
+65	yatsinze	verb	V	y|a|tsinz|e	y|atsinz|e	0	y|atsinz|e	0
+66	sindohoka	verb	V	si|n|dohok|a	si|n|doh|ok|a	0	si|ndoh|ok|a	0
+67	mbifurije	verb	V	m|bi|furij|e	m|bi|furij|e	1	m|bi|furij|e	1
+68	ndakwinginze	verb	V	n|da|kw|inginz|e	n|da|kw|i|nginz|e	0	n|da|kwinginz|e	0
+69	yashinzwe	verb	V	y|a|shinz|w|e	y|ashinz|w|e	0	y|ashinz|w|e	0
+70	bazakomeza	verb	V	ba|za|komez|a	ba|za|kom|ez|a	0	ba|za|kom|ez|a	0
+71	wacu	other	POSS	w|acu	w|acu	1	w|acu	1
+72	byanjye	other	POSS	by|anjye	byanjye	0	byanjye	0
+73	zanyu	other	POSS	z|anyu	z|anyu	1	z|anyu	1
+74	byiza	other	ADJ	by|iza	by|iza	1	by|iza	1
+75	mwiza	other	ADJ	mw|iza	mw|iza	1	mw|iz|a	0
+76	kinini	other	ADJ	ki|nini	ki|nini	1	ki|nini	1
+77	babiri	other	NUM	ba|biri	ba|biri	1	ba|biri	1
+78	bitatu	other	NUM	bi|tatu	bi|tatu	1	bi|tatu	1
+79	mwese	other	QUANT	mw|ese	mw|ese	1	mw|ese	1
+80	gupostinga	slang	code-switch verb (English/Swahili root)	gu|posting|a	gu|posting|a	1	gu|posting|a	1
+81	kubafollowinga	slang	code-switch verb (English/Swahili root)	ku|ba|following|a	ku|ba|following|a	1	ku|ba|following|a	1
+82	wagufollowinga	slang	code-switch verb (English/Swahili root)	w|a|gu|following|a	w|a|gu|following|a	1	w|a|gu|following|a	1
+83	batamfollowinga	slang	code-switch verb (English/Swahili root)	ba|ta|m|following|a	ba|ta|m|following|a	1	ba|ta|mfollowing|a	0
+84	yaramubookinze	slang	code-switch verb (English/Swahili root)	y|ara|mu|bookinz|e	y|ara|mu|bookinz|e	1	y|ara|mu|bookinz|e	1
+85	baraziprintinga	slang	code-switch verb (English/Swahili root)	ba|ra|zi|printing|a	ba|ra|zi|printing|a	1	ba|ra|zi|printing|a	1
+86	barazidowniloadinga	slang	code-switch verb (English/Swahili root)	ba|ra|zi|downiloading|a	ba|ra|zi|downiloading|a	1	ba|ra|zi|downiloading|a	1
+87	kumarkinga	slang	code-switch verb (English/Swahili root)	ku|marking|a	ku|marking|a	1	ku|marking|a	1
+88	gutappinga	slang	code-switch verb (English/Swahili root)	gu|tapping|a	gu|tapping|a	1	gu|tapping|a	1
+89	bascamminga	slang	code-switch verb (English/Swahili root)	ba|scamming|a	ba|scamming|a	1	ba|scamming|a	1
+90	urankotinze	slang	code-switch verb (English/Swahili root)	u|ra|n|kotinz|e	u|ra|nkotinz|e	0	u|ra|n|kotinz|e	1
+91	wasafarinze	slang	code-switch verb (English/Swahili root)	w|a|safarinz|e	w|a|safarinz|e	1	w|a|safarinz|e	1
+92	turikumwe	slang	tweet word-join	tu|ri|kumwe	tu|ri|kum|w|e	0	tu|ri|ku|mwe	0
+93	uziko	slang	tweet word-join	u|zi|ko	u|ziko	0	u|zi|ko	1
+94	ntakuntu	slang	tweet word-join	nta|ku|ntu	n|ta|ku|ntu	0	n|takuntu	0
+95	ubuse	slang	tweet word-join	ubu|se	ubus|e	0	u|buse	0
+96	nange	slang	tweet spelling	na|nge	n|ang|e	0	n|ang|e	0
+97	ngewe	slang	tweet spelling	nge|we	ngew|e	0	n|gew|e	0
+98	kdi	slang	abbreviation	kdi	kdi	1	kdi	1
+99	kbs	slang	abbreviation	kbs	kbs	1	kbs	1
+100	bro	slang	English loan word	bro	bro	1	bro	1
