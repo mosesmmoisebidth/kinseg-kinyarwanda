@@ -41,7 +41,7 @@ Per-word predictions of every system: [`results/predictions.tsv`](results/predic
 
 ## How it works
 
-1. **DeepKIN morphology tables** (`external/DeepKIN/deepkin/clib/libkinlp/language_data.py`, MIT license):
+1. **DeepKIN morphology tables** (`third_party/deepkin/language_data.py`, copied from DeepKIN, MIT license):
    the inventory of every morpheme slot. Verb: negation, subject, tense, 3 object markers, reflexive, root,
    extensions, passive, final vowel, post-final. Noun: augment, class prefix, stem.
 2. **Sound-change rules** (ours): each morpheme maps to its written forms, e.g. ku + iga -> kw|ig|a,

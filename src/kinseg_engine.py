@@ -1,6 +1,6 @@
 """KinSeg engine: morphology-guided Kinyarwanda segmenter built on DeepKIN's morphology tables.
 
-What comes from DeepKIN (external/DeepKIN/deepkin/clib/libkinlp/language_data.py, MIT):
+What comes from DeepKIN (third_party/deepkin/language_data.py, copied from DeepKIN, MIT):
   the morpheme inventory of every slot (verb: negation, subject, tense, object markers, reflexive,
   extensions, passive, final vowel, post-final; noun: augment, class prefix) and the slot order.
 What we add (disclosed):
@@ -26,7 +26,7 @@ LABIAL = set("bpfv")
 
 
 def load_deepkin_tables():
-    path = os.path.join(ROOT, "external", "DeepKIN", "deepkin", "clib", "libkinlp", "language_data.py")
+    path = os.path.join(ROOT, "third_party", "deepkin", "language_data.py")  # vendored from DeepKIN (MIT)
     spec = importlib.util.spec_from_file_location("deepkin_language_data", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
